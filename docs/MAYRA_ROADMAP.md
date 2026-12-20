@@ -161,3 +161,19 @@ Complete each row's acceptance gate before starting the next row. A failure retu
 | B6 | Trusted round-data pipeline and fairness audit | BLOCKED ON B3/B4 | Data matches source history; gaps/duplicates/uncertainty handled |
 
 Do not start B4 by probing hidden endpoints. If no approved automated source is available, retain manual entry rather than weakening privacy/security.
+
+
+---
+
+## Mayra AV Aviator — active owner-only lane (2026-12-20)
+
+This lane is the only active scope requested by the owner. The legacy Mayra AI/Jarvis project above is historical and must remain untouched.
+
+- Product/display name: **Mayra AV**
+- Active branch: `rebuild/aviator-smart-monitor`; Draft PR #17 remains unmerged.
+- Application ID: `ai.mayra.aviator` (unchanged).
+- Browser hardening code: committed; exact-head CI and device verification pending.
+- Implemented in current batch: address synchronization, title, progress, Back/Forward, Android Back, Stop/Reload/Home, main-frame network/HTTP errors and TLS certificate fail-closed behavior.
+- Domain allowlist remains HTTPS `starkbetwebsite.com` and its subdomains. Redirect hosts are not yet independently verified; no expansion made.
+- Next gate: exact-head Android build/unit tests/lint and diff audit. If green, test the owner-confirmed URL and redirect behavior on device.
+- Do not modify old Mayra AI/Jarvis `main`, its app, branches or workflows.
