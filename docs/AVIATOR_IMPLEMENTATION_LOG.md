@@ -94,3 +94,14 @@
 - The browser now uses the same tested URL policy for manually entered navigation and WebView top-level redirects.
 
 - Navigation guard now applies only to top-level navigations; embedded third-party game frames/resources are not treated as browser address-bar destinations. This avoids breaking a game embedded in the approved site while preserving the top-level HTTPS host restriction.
+
+## Batch 9 — Exact-head CI diagnosis and first repair (2026-12-20)
+
+- Rechecked branch head `cf9e8a986e3a391ada551207368820119fca243c`, PR #17 and the completed exact-head workflow runs before making changes.
+- Aviator Monitor CI run `50660097121` failed at `:app:compileDebugUnitTestKotlin`. Main Kotlin compilation, debug APK assembly and lint completed successfully inside the job; the unit-test source did not compile, so APK identity verification and artifact upload were skipped.
+- Android CI run `50660097129` also compiled the governed variants successfully, then failed at the same unit-test compilation errors in `RoundRecordPolicyTest.kt` lines 11–13: nullable `Double?` values were passed to JUnit's three-argument `assertEquals` overload. Updated those assertions to unwrap values after the parser's known-valid test inputs.
+- Project Governance run `50660097079` failed because the validator required the legacy title `# Mayra AI — START HERE` and legacy-only headings, while this branch intentionally uses a Mayra AV handover. Updated the validator to recognize the Mayra AV entry point and check its own charter, plan, implementation log and ordered work sections, while retaining the legacy validation path for legacy START_HERE documents.
+- These repairs are committed on the active feature branch only. They have not yet been validated by a new exact-head CI run.
+- Isolation audit: the branch still changes the shared `:app` module's main manifest and application ID relative to `main`. The legacy manifest contains Mayra AI launcher, HOME, voice, recognition, notification and boot components; the Mayra AV manifest replaces these with its own launcher and INTERNET permission. Although `main` itself remains unchanged, merging the current PR would replace shared app configuration. This is a merge blocker, not a verified isolated build.
+- No merge, release, distribution, or changes to `main` were made. Next: validate the two repairs, then design a separate Mayra AV Gradle module/build path that leaves the legacy `:app` module's source, manifest, application ID and workflows intact.
+- Exact-head evidence: Aviator CI `50660097121` FAILURE; Android CI `50660097129` FAILURE; Governance `50660097079` FAILURE; Owner Alpha Preflight `50660097021` SUCCESS. No verified APK artifact or device test is claimed.
