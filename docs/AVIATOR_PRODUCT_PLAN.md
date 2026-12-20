@@ -10,6 +10,7 @@ A focused Android companion for opening the user's chosen StarkBet Aviator page 
 - Embedded HTTPS StarkBet browser
 - Locally stored round history (up to 2,000 entries)
 - Average, median, historical threshold frequencies and multiplier buckets
+- Rolling 20/50-round comparisons, streak analysis, lag-one correlation and bucket entropy diagnostics
 - Unit tests for deterministic statistics
 - No account credentials stored by Mayra
 - No auto-betting, wager placement, hidden API access or DOM scraping
@@ -21,11 +22,7 @@ A history dashboard describes the sample entered by the user. It does not predic
 The first build loads the HTTPS StarkBet host only. It does not inject scripts, inspect hidden endpoints, bypass access controls, or automate account/betting actions. The user remains responsible for complying with local law and the site's terms. The app does not collect passwords, payment details or account tokens.
 
 ## Planned stages
-1. Foundation (current): new app identity, browser shell, manual history entry, local persistence, descriptive stats, unit tests.
-2. Live visible-history assessment: determine whether the provider exposes an accessible, permitted public history surface. Do not scrape private endpoints or bypass protections.
-3. Round capture: only implement an official/permissioned data path or user-approved visible-data capture with clear disclosure and validation.
-4. Integrity and UX: optional verification tools only if the provider publishes the necessary seed/hash inputs and verification specification.
-5. Release: CI, manifest/permission audit, device testing, privacy review and owner approval.
+1. Foundation (current): new app identity, browser shell, manual history entry, local persistence, descriptive stats, sequence diagnostics and unit tests.\n2. Provider reconnaissance: review public game rules, published fairness material and documented data interfaces. Record exactly what inputs are available; do not assume a hidden endpoint exists.\n3. Permissioned round capture: implement only an official/publicly documented interface or a provider-approved visible-history method. Validate timestamps, duplicates, missing rounds and malformed multipliers.\n4. Statistical validation: evaluate sample size, rolling windows, out-of-sample stability, calibration and false-positive rates. Separate descriptive statistics from predictive claims.\n5. Integrity and UX: verification tools only if the provider publishes the seed/hash inputs and verification specification.\n6. Release: CI, manifest/permission audit, device testing, privacy review and owner approval.
 
 ## Release gates
 - CI compile, tests and lint green.
