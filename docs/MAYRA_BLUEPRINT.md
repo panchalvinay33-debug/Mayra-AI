@@ -279,3 +279,8 @@ A milestone is complete only when implementation/failure tests, compile/unit/lin
 ## Change-control rule
 
 Every meaningful coding batch updates Roadmap and Latest Snapshot. Architecture/background/core changes update this blueprint and Decisions. Feature changes update Idea Ledger. Build/release/manifest changes update Changelog. Governance CI enforces the contract.
+
+
+## Parallel experimental product: Aviator Smart Monitor
+
+A separate branch explores a compact Mayra-branded Android browser and round-analysis companion. It uses a distinct application ID (`ai.mayra.aviator`) so it cannot overwrite the legacy Mayra package. Initial architecture is Kotlin/Compose + HTTPS WebView + local round store + deterministic descriptive analytics + SHA-256 seed-commitment checker. It is intentionally isolated from Jarvis/launcher, voice, memory, documents and privileged-action capabilities. No account credentials, hidden endpoint scraping, wager automation or predictive claims are allowed. Live capture requires an official/documented or explicitly permissioned data path, followed by data-quality and out-of-sample statistical validation.
