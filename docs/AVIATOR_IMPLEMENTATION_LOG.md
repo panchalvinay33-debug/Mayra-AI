@@ -68,3 +68,11 @@
 - Updated product plan with staged browser and real-data architecture.
 - No scraping, private endpoint probing, browser permission expansion, auto-betting or code changes were made in this research batch.
 - Next blocker: owner to confirm the exact public StarkBet URL used personally. Then implement browser hardening in a bounded, tested task.
+
+
+## Batch 7 — Owner URL confirmation (2026-12-20)
+- Owner supplied `https://starkbetwebsite.com/` and confirmed it opens normally in Chrome.
+- Recorded the base URL only; tracking/referral query parameters from the supplied link are intentionally not retained.
+- This confirms the owner's starting URL, not downstream redirect ownership or authorization for automated data access. Independent web access to the domain was unavailable, so the redirect chain remains unverified.
+- Kept the existing HTTPS exact-domain/subdomain restriction; no additional hosts were allowlisted and no login/data-capture behavior was added.
+- Next bounded task: implement browser navigation/progress/error/lifecycle hardening, then verify redirects on the owner's device before any allowlist expansion.
