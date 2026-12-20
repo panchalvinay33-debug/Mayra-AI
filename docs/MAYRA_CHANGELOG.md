@@ -175,3 +175,12 @@ Verified milestone: Android CI #1753; superseded by 0.2.1.
 - Added binding private owner-use charter and synchronized the active handover, README, product plan, implementation log, roadmap, latest snapshot and decisions.
 - Established one-task-at-a-time completion gates and mandatory evidence/documentation updates.
 - Recorded that GitHub repository visibility is currently public and requires a separate owner action to make source private.
+
+
+## 2026-12-20 — Mayra AV Aviator rename and browser hardening
+
+- Owner renamed the personal Aviator utility to **Mayra AV**. Android launcher label and in-app heading now use Mayra AV; application ID remains `ai.mayra.aviator` to preserve package identity.
+- Added browser Back/Forward controls, Android Back navigation, Stop/Reload/Home, page title and address synchronization, loading progress, main-frame network/HTTP error messages, and fail-closed TLS certificate handling.
+- Kept navigation restricted to HTTPS `starkbetwebsite.com` and its subdomains; no new redirect hosts or automatic data capture were added.
+- Scope explicitly excludes the legacy Mayra AI/Jarvis application. Only `rebuild/aviator-smart-monitor` and Draft PR #17 are in scope.
+- Automated build/test and physical-device validation are pending; this is not yet marked as a verified browser release.
