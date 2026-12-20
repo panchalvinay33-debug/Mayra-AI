@@ -119,3 +119,10 @@ Idea/Decision/Blueprint/Roadmap/Preflight → coherent implementation → CI/pac
 4. If accepted, promote J5 protected baseline and then start J6 context cards.
 5. Separately finish J4 quality/RAM/cancel/stress/background/lock/Airplane/thermal round.
 6. Keep PR #12 Draft/open/unmerged until explicit owner approval.
+
+
+## Parallel draft track — Aviator Smart Monitor (2026-12-20)
+
+This is a separate experimental branch, not a replacement of the canonical Mayra/Jarvis roadmap or a promoted release. Work is staged on `rebuild/aviator-smart-monitor`, with Draft PR #17 and a pre-rebuild backup branch. The app identity is isolated as `ai.mayra.aviator` while the display name remains Mayra AI.
+
+Current implemented scope: StarkBet HTTPS browser shell, local manual round history, descriptive statistics, rolling windows/streak/correlation/entropy diagnostics, and SHA-256 server-seed commitment checking. Pending gates: run complete Android CI and governance on the final head, validate the app on the owner's device, and determine whether a documented/permissioned live-history interface exists. No prediction, auto-betting or automatic capture is claimed.
