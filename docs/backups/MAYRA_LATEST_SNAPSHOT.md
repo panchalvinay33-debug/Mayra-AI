@@ -161,3 +161,13 @@ Latest exact-head CI; successful APK artifact; manifest audit on the final head;
 
 ## Repository confidentiality
 GitHub reported the repository visibility as public on 2026-12-20. This documentation batch did not change visibility. Make the repository Private in GitHub settings if the source itself must not be visible to others. Never commit secrets or personal data.
+
+
+## Smart browser and real-data research update (2026-12-20)
+- New research record: `docs/SMART_BROWSER_AND_REAL_DATA_RESEARCH.md`.
+- Current browser is a basic WebView; URL bar sync, back/forward, loading progress, proper network/TLS errors, tabs and data capture are not implemented.
+- Current hardcoded host: `starkbetwebsite.com`; not yet verified as the owner's actual site.
+- Await exact public StarkBet URL from owner before changing domain allowlist or login behavior.
+- Data-source order: documented/permissioned feed → permitted visible UI → OCR with review → manual fallback.
+- Spribe fairness documentation supports retrospective verification concepts; it does not reveal the future result. Full game-specific multiplier reproduction remains unproven.
+- No code changes were made in this research batch; automated capture remains unimplemented.
