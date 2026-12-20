@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import ai.mayra.app.aviator.data.MultiplierAnalyzer
 import ai.mayra.app.aviator.data.RoundHistoryStore
+import ai.mayra.app.aviator.data.RoundRecordPolicy
 import ai.mayra.app.aviator.data.RoundDiagnosticsAnalyzer
 import ai.mayra.app.aviator.data.SeedCommitmentVerifier
 import ai.mayra.app.aviator.data.RoundRecord
@@ -100,8 +101,8 @@ fun AviatorMonitorScreen() {
                     stats = stats,
                     diagnostics = diagnostics,
                     onAdd = {
-                        val value = multiplierInput.trim().removeSuffix("x").toDoubleOrNull()
-                        if (value != null && value.isFinite() && value >= 1.0 && value <= 1_000_000.0) {
+                        val value = RoundRecordPolicy.parseMultiplier(multiplierInput)
+                        if (value != null) {
                             records.add(0, RoundRecord(value, System.currentTimeMillis()))
                             while (records.size > RoundHistoryStore.MAX_RECORDS) records.removeAt(records.lastIndex)
                             store.save(records)
@@ -239,7 +240,7 @@ private fun AnalysisPanel(
                         singleLine = true,
                         label = { Text("Multiplier") }
                     )
-                    Button(onClick = onAdd, enabled = input.trim().removeSuffix("x").toDoubleOrNull()?.let { it.isFinite() && it >= 1.0 && it <= 1_000_000.0 } == true) {
+                    Button(onClick = onAdd, enabled = RoundRecordPolicy.parseMultiplier(input) != null) {
                         Text("Add")
                     }
                 }
