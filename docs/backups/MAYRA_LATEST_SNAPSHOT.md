@@ -202,3 +202,13 @@ This addendum records the separate Aviator-only project. It does not replace or 
 - Latest recorded source checkpoint before this snapshot update: `4c03a92fe12f8336000cb3b303f386ee1bea265a`; verify actual branch head and exact-head CI before resuming.
 - Automated validation for the latest final head has not yet been confirmed; no APK or device pass is claimed.
 - Legacy Mayra AI/Jarvis app, `main`, its workflows and branches remain out of scope and were not intentionally edited in this work.
+
+## 2026-12-20 — Mayra AV CI and isolation audit checkpoint
+
+- Active branch: `rebuild/aviator-smart-monitor`; PR #17 open/Draft/unmerged.
+- Audited head: `cf9e8a986e3a391ada551207368820119fca243c`. Current branch subsequently received CI repair commits; re-read branch HEAD before resuming.
+- Main branch audited at `ce3b25630601c40575a76137d6285110d2512c74`; it was not changed by this work.
+- Exact-head checks: Aviator CI #50660097121 failed test-source compilation; Android CI #50660097129 failed the same test-source compilation; Governance #50660097079 failed because the validator assumed the legacy Mayra AI START_HERE title; Owner Alpha Preflight #50660097021 passed.
+- Fixed nullable parser assertions in `RoundRecordPolicyTest.kt` and made governance validation recognize the Mayra AV handover. Both repairs require new exact-head CI verification.
+- Critical unresolved risk: Mayra AV currently replaces the shared `:app` main manifest and changes `:app` applicationId. This does not mutate `main`, but a PR merge would replace legacy app configuration. Separate-module isolation is mandatory before merge.
+- APK identity verification/artifact upload and physical-device testing remain unverified. No merge or distribution is authorized.
