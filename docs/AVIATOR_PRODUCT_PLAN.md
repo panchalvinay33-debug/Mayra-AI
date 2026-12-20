@@ -56,3 +56,18 @@ There is no publication or distribution stage.
 ## Privacy and repository note
 
 The repository was observed as public on 2026-12-20. App non-publication does not hide source code. The owner should switch repository visibility to Private if source confidentiality is required; this branch documentation update does not perform that setting change.
+
+
+## Smart browser and real-data architecture
+
+The browser is planned as a personal-use control centre, not just a WebView: verified exact-host navigation, URL/title synchronization, loading and error states, back/forward/reload/stop/home, safe external navigation, and explicit session/privacy controls. Tabs and bookmarks follow only after the single-tab lifecycle is stable.
+
+Real-data discovery priority:
+1. provider/operator documented or explicitly permissioned feed;
+2. permitted extraction of completed-round fields visibly rendered in the user's game UI;
+3. on-device OCR of visible history with confidence scoring and manual correction;
+4. manual entry fallback.
+
+Each observation must retain source, room/round ID where available, multiplier, timestamp, capture method, confidence and verification state. Deduplicate by stable round ID, detect gaps and preserve ambiguous values as unverified. Local-only storage remains default. No credentials, OTPs, cookies/tokens, payment details, private endpoints, anti-bot bypass, auto-betting or telemetry.
+
+See `docs/SMART_BROWSER_AND_REAL_DATA_RESEARCH.md` for detailed stages and acceptance gates. Current blocker: the code hardcodes `https://starkbetwebsite.com/`; owner must confirm the exact public URL they use before the allowlist or login flow is changed.
