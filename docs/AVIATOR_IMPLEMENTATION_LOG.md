@@ -87,3 +87,5 @@
 - Kept the HTTPS allowlist restricted to `starkbetwebsite.com` and its subdomains; no new redirect hosts, capture scripts, private endpoint access or automated round collection were added.
 - Updated README, private-use charter, product plan, decision log, changelog, roadmap, latest snapshot and START_HERE to record Mayra AV naming and strict separation from legacy Mayra AI.
 - Validation status: source changes committed, but exact final-head CI/compile/lint and physical-device browser verification are still pending. Do not mark this batch as passed until those checks complete.
+
+- Updated the dedicated Aviator CI identity assertion to expect the new `Mayra AV` launcher label and renamed its private build artifact to `mayra-av-aviator-debug`; this prevents the previous Mayra AI label assertion from failing the renamed app.
