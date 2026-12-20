@@ -1,4 +1,4 @@
-# Mayra AI — Aviator Smart Monitor
+# Mayra AV — Aviator Smart Monitor
 
 ## Product purpose and audience
 
@@ -14,7 +14,7 @@ A personal Android utility for the owner only. It opens the owner's chosen Stark
 
 ## Current technical scope
 
-- Display name: Mayra AI
+- Display name: Mayra AV
 - Application ID: `ai.mayra.aviator`
 - Kotlin + Jetpack Compose
 - HTTPS-only StarkBet WebView shell
@@ -24,7 +24,7 @@ A personal Android utility for the owner only. It opens the owner's chosen Stark
 - SHA-256 comparison of a revealed server seed against a pre-round commitment, when the required inputs are available
 - Local-first storage; no Mayra-managed account credential collection
 
-The website may retain its own login/session cookies in Android WebView. Mayra does not separately read or store the password, but this distinction must remain explicit.
+The website may retain its own login/session cookies in Android WebView. Mayra AV does not separately read or store the password, but this distinction must remain explicit.
 
 ## Statistical boundary
 
