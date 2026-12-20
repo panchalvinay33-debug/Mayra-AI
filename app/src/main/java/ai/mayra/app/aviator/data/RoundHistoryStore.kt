@@ -11,22 +11,21 @@ class RoundHistoryStore(context: Context) {
         val raw = preferences.getString(KEY_RECORDS, null) ?: return emptyList()
         return runCatching {
             val json = JSONArray(raw)
-            buildList {
+            val decoded = buildList {
                 for (index in 0 until json.length()) {
-                    val item = json.getJSONObject(index)
+                    val item = json.optJSONObject(index) ?: continue
                     val multiplier = item.optDouble("multiplier", Double.NaN)
                     val timestamp = item.optLong("recordedAtMillis", 0L)
-                    if (multiplier.isFinite() && multiplier >= 1.0 && timestamp > 0L) {
-                        add(RoundRecord(multiplier, timestamp))
-                    }
+                    add(RoundRecord(multiplier, timestamp))
                 }
             }
+            RoundRecordPolicy.normalize(decoded)
         }.getOrDefault(emptyList())
     }
 
     fun save(records: List<RoundRecord>) {
         val json = JSONArray()
-        records.take(MAX_RECORDS).forEach { record ->
+        RoundRecordPolicy.normalize(records).forEach { record ->
             json.put(
                 JSONObject()
                     .put("multiplier", record.multiplier)
@@ -37,7 +36,7 @@ class RoundHistoryStore(context: Context) {
     }
 
     companion object {
-        const val MAX_RECORDS = 2_000
+        const val MAX_RECORDS = RoundRecordPolicy.MAX_RECORDS
         private const val KEY_RECORDS = "records_v1"
     }
 }
