@@ -147,3 +147,17 @@ Current implemented scope: StarkBet HTTPS browser shell, local manual round hist
 ### Execution rule
 
 Complete each row's acceptance gate before starting the next row. A failure returns the work to diagnosis and repair; it does not justify starting unrelated features. Never mark pending work complete. No publication/distribution task exists.
+
+
+### Smart browser / real-data discovery lane (added 2026-12-20)
+
+| Order | Task | Status | Gate |
+|---|---|---|---|
+| B1 | Confirm exact owner-used StarkBet URL and redirects | BLOCKED ON OWNER URL | Confirmed public URL; no private session token |
+| B2 | Harden browser navigation, progress, errors, lifecycle and session controls | PENDING | Unit/instrumentation checks and manual device verification |
+| B3 | Check provider/operator documented or permissioned data source | RESEARCH IN PROGRESS | Written/documented authorization and schema |
+| B4 | Evaluate visible UI capture feasibility | BLOCKED ON B1–B3 | Site terms allow it; capture only visible completed-round fields |
+| B5 | OCR fallback feasibility | NOT STARTED | User-visible review, confidence and privacy tests |
+| B6 | Trusted round-data pipeline and fairness audit | BLOCKED ON B3/B4 | Data matches source history; gaps/duplicates/uncertainty handled |
+
+Do not start B4 by probing hidden endpoints. If no approved automated source is available, retain manual entry rather than weakening privacy/security.
