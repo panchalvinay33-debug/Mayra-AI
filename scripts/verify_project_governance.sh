@@ -32,15 +32,23 @@ for file in "${required_files[@]}"; do
   [[ -s "$file" ]] || fail "required project record is missing or empty: $file"
 done
 
-# START_HERE is deliberately validated as the stable project entry point.
-grep -Fq "# Mayra AI — START HERE" START_HERE.md || fail "START_HERE.md has no canonical title"
-# Section numbers may move as the entry record grows; the semantic heading must remain.
-grep -Eq '^## [0-9]+\. Mandatory resume procedure$' START_HERE.md || fail "START_HERE.md has no resume procedure"
-grep -Eq '^## [0-9]+\. Mandatory completion procedure$' START_HERE.md || fail "START_HERE.md has no completion procedure"
-grep -Fq "docs/MAYRA_JARVIS_LAUNCHER_MASTER_PLAN.md" START_HERE.md || fail "START_HERE.md does not link the Jarvis/Launcher master plan"
-grep -Fq "docs/MAYRA_BLUEPRINT.md" START_HERE.md || fail "START_HERE.md does not link the blueprint"
-grep -Fq "docs/MAYRA_ROADMAP.md" START_HERE.md || fail "START_HERE.md does not link the roadmap"
-grep -Fq "docs/backups/MAYRA_LATEST_SNAPSHOT.md" START_HERE.md || fail "START_HERE.md does not link the rolling snapshot"
+# Validate the active project's own entry point without forcing the legacy Mayra AI title onto Mayra AV.
+if grep -Fq "# Mayra AV — START HERE" START_HERE.md; then
+  grep -Fq "## 1. Binding project direction" START_HERE.md || fail "Mayra AV START_HERE has no binding project direction"
+  grep -Fq "docs/PRIVATE_OWNER_USE_CHARTER.md" START_HERE.md || fail "Mayra AV START_HERE does not link its owner-use charter"
+  grep -Fq "docs/AVIATOR_PRODUCT_PLAN.md" START_HERE.md || fail "Mayra AV START_HERE does not link its product plan"
+  grep -Fq "docs/AVIATOR_IMPLEMENTATION_LOG.md" START_HERE.md || fail "Mayra AV START_HERE does not link its implementation log"
+  grep -Fq "## 5. Ordered work method" START_HERE.md || fail "Mayra AV START_HERE has no ordered work method"
+  grep -Fq "## 7. Immediate next action" START_HERE.md || fail "Mayra AV START_HERE has no immediate next action"
+else
+  grep -Fq "# Mayra AI — START HERE" START_HERE.md || fail "START_HERE.md has no canonical title"
+  grep -Eq '^## [0-9]+\. Mandatory resume procedure$' START_HERE.md || fail "START_HERE.md has no resume procedure"
+  grep -Eq '^## [0-9]+\. Mandatory completion procedure$' START_HERE.md || fail "START_HERE.md has no completion procedure"
+  grep -Fq "docs/MAYRA_JARVIS_LAUNCHER_MASTER_PLAN.md" START_HERE.md || fail "START_HERE.md does not link the Jarvis/Launcher master plan"
+  grep -Fq "docs/MAYRA_BLUEPRINT.md" START_HERE.md || fail "START_HERE.md does not link the blueprint"
+  grep -Fq "docs/MAYRA_ROADMAP.md" START_HERE.md || fail "START_HERE.md does not link the roadmap"
+  grep -Fq "docs/backups/MAYRA_LATEST_SNAPSHOT.md" START_HERE.md || fail "START_HERE.md does not link the rolling snapshot"
+fi
 
 grep -Fq "## Product vision" docs/MAYRA_BLUEPRINT.md || fail "blueprint has no product vision"
 grep -Fq "## North star" docs/MAYRA_JARVIS_LAUNCHER_MASTER_PLAN.md || fail "Jarvis/Launcher master plan has no north star"
