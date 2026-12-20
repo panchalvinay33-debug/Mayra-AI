@@ -49,7 +49,7 @@ jobs:
           "$AAPT" dump badging "$APK" | tee build/aviator-apk-badging.txt
           "$AAPT" dump permissions "$APK" | tee build/aviator-apk-permissions.txt
           grep -Fq "package: name='ai.mayra.aviator'" build/aviator-apk-badging.txt
-          grep -Fq "application-label:'Mayra AI'" build/aviator-apk-badging.txt
+          grep -Fq "application-label:'Mayra AV'" build/aviator-apk-badging.txt
           grep -Fq "android.permission.INTERNET" build/aviator-apk-permissions.txt
           if grep -Eq "android.permission.(RECORD_AUDIO|READ_CONTACTS|READ_CALENDAR|CALL_PHONE|SEND_SMS)" build/aviator-apk-permissions.txt; then
             echo "Unexpected sensitive permission in Aviator monitor APK" >&2
@@ -59,7 +59,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: mayra-ai-aviator-debug
+          name: mayra-av-aviator-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
