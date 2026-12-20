@@ -1,0 +1,270 @@
+package ai.mayra.app.aviator.ui
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.webkit.WebChromeClient
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import ai.mayra.app.aviator.data.MultiplierAnalyzer
+import ai.mayra.app.aviator.data.RoundHistoryStore
+import ai.mayra.app.aviator.data.RoundRecord
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+private const val START_URL = "https://starkbetwebsite.com/"
+
+@Composable
+fun AviatorMonitorScreen() {
+    val context = LocalContext.current
+    val store = remember(context) { RoundHistoryStore(context) }
+    val records = remember { mutableStateListOf<RoundRecord>().apply { addAll(store.load()) } }
+    var selectedTab by remember { mutableStateOf(0) }
+    var multiplierInput by remember { mutableStateOf("") }
+    var browserUrl by remember { mutableStateOf(START_URL) }
+    var browserMessage by remember { mutableStateOf("StarkBet browser is ready.") }
+    val stats = remember(records.size, records.sumOf { it.multiplier }) {
+        MultiplierAnalyzer.analyze(records)
+    }
+
+    Scaffold { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+        ) {
+            Text("Mayra AI", style = MaterialTheme.typography.headlineMedium)
+            Text("Aviator Smart Monitor", style = MaterialTheme.typography.titleMedium)
+            Text(
+                "History and statistics only · no auto-betting",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.secondary
+            )
+            Spacer(Modifier.height(12.dp))
+            TabRow(selectedTabIndex = selectedTab) {
+                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Browser") })
+                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("Analysis") })
+            }
+            Spacer(Modifier.height(10.dp))
+            if (selectedTab == 0) {
+                BrowserPanel(
+                    context = context,
+                    url = browserUrl,
+                    onUrlChange = { browserUrl = it },
+                    onMessage = { browserMessage = it },
+                    message = browserMessage
+                )
+            } else {
+                AnalysisPanel(
+                    input = multiplierInput,
+                    onInputChange = { multiplierInput = it },
+                    records = records,
+                    stats = stats,
+                    onAdd = {
+                        val value = multiplierInput.trim().removeSuffix("x").toDoubleOrNull()
+                        if (value != null && value.isFinite() && value >= 1.0 && value <= 1_000_000.0) {
+                            records.add(0, RoundRecord(value, System.currentTimeMillis()))
+                            while (records.size > RoundHistoryStore.MAX_RECORDS) records.removeAt(records.lastIndex)
+                            store.save(records)
+                            multiplierInput = ""
+                        }
+                    },
+                    onClear = {
+                        records.clear()
+                        store.save(emptyList())
+                    }
+                )
+            }
+        }
+    }
+}
+
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+private fun BrowserPanel(
+    context: Context,
+    url: String,
+    onUrlChange: (String) -> Unit,
+    onMessage: (String) -> Unit,
+    message: String
+) {
+    var webView by remember { mutableStateOf<WebView?>(null) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = url,
+            onValueChange = onUrlChange,
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            label = { Text("StarkBet address") }
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = {
+                val normalized = url.trim()
+                val uri = runCatching { android.net.Uri.parse(normalized) }.getOrNull()
+                if (uri?.scheme == "https" && (uri.host == "starkbetwebsite.com" || uri.host?.endsWith(".starkbetwebsite.com") == true)) {
+                    webView?.loadUrl(normalized)
+                    onMessage("Loading StarkBet…")
+                } else {
+                    onMessage("For safety, enter an HTTPS StarkBet address.")
+                }
+            }) { Text("Go") }
+            OutlinedButton(onClick = { webView?.reload() }) { Text("Reload") }
+        }
+        Text(message, style = MaterialTheme.typography.bodySmall)
+        AndroidView(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            factory = { viewContext ->
+                WebView(viewContext).apply {
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = true
+                    settings.allowFileAccess = false
+                    settings.allowContentAccess = false
+                    settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+                    settings.javaScriptCanOpenWindowsAutomatically = false
+                    settings.setSupportMultipleWindows(false)
+                    webChromeClient = WebChromeClient()
+                    webViewClient = object : WebViewClient() {
+                        override fun onPageFinished(view: WebView?, pageUrl: String?) {
+                            onMessage("Page loaded. Round results are not read automatically in this first build.")
+                        }
+                    }
+                    loadUrl(START_URL)
+                    webView = this
+                }
+            },
+            update = { webView = it }
+        )
+    }
+    DisposableEffect(Unit) {
+        onDispose {
+            webView?.apply {
+                stopLoading()
+                loadUrl("about:blank")
+                removeAllViews()
+                destroy()
+            }
+            webView = null
+        }
+    }
+}
+
+@Composable
+private fun AnalysisPanel(
+    input: String,
+    onInputChange: (String) -> Unit,
+    records: List<RoundRecord>,
+    stats: ai.mayra.app.aviator.data.MultiplierStats,
+    onAdd: () -> Unit,
+    onClear: () -> Unit
+) {
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Record a completed round", style = MaterialTheme.typography.titleMedium)
+                Text("Enter the multiplier shown after a round ends, e.g. 2.35 or 2.35x.")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = input,
+                        onValueChange = onInputChange,
+                        modifier = Modifier.weight(1f),
+                        singleLine = true,
+                        label = { Text("Multiplier") }
+                    )
+                    Button(onClick = onAdd, enabled = input.trim().removeSuffix("x").toDoubleOrNull()?.let { it >= 1.0 } == true) {
+                        Text("Add")
+                    }
+                }
+            }
+        }
+        Text("Recorded rounds: ${stats.totalRounds}", style = MaterialTheme.typography.titleLarge)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MetricCard("Average", "${"%.2f".format(Locale.US, stats.average)}x", Modifier.weight(1f))
+            MetricCard("Median", "${"%.2f".format(Locale.US, stats.median)}x", Modifier.weight(1f))
+        }
+        Text("Historical frequency", style = MaterialTheme.typography.titleMedium)
+        MetricCard("2.00x or higher", "${"%.1f".format(Locale.US, stats.atLeastTwoXPercent)}%")
+        MetricCard("5.00x or higher", "${"%.1f".format(Locale.US, stats.atLeastFiveXPercent)}%")
+        MetricCard("10.00x or higher", "${"%.1f".format(Locale.US, stats.atLeastTenXPercent)}%")
+        Text("Multiplier distribution", style = MaterialTheme.typography.titleMedium)
+        listOf(
+            "< 1.50x" to stats.underOnePointFive,
+            "1.50x–1.99x" to stats.onePointFiveToTwo,
+            "2.00x–4.99x" to stats.twoToFive,
+            "5.00x–9.99x" to stats.fiveToTen,
+            "10.00x+" to stats.tenOrMore
+        ).forEach { (label, count) ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(label)
+                Text(count.toString(), style = MaterialTheme.typography.labelLarge)
+            }
+        }
+        Text("Recent entries", style = MaterialTheme.typography.titleMedium)
+        if (records.isEmpty()) {
+            Text("No rounds recorded yet. Add completed results here.")
+        } else {
+            records.take(20).forEach { record ->
+                val time = remember(record.recordedAtMillis) {
+                    SimpleDateFormat("dd MMM, HH:mm", Locale.getDefault()).format(Date(record.recordedAtMillis))
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(time, style = MaterialTheme.typography.bodySmall)
+                    Text("${"%.2f".format(Locale.US, record.multiplier)}x")
+                }
+            }
+            OutlinedButton(onClick = onClear, modifier = Modifier.fillMaxWidth()) {
+                Text("Clear saved history")
+            }
+        }
+        Text(
+            "Important: these are descriptive statistics from results you entered. They do not predict the next round or improve the odds in a random game.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error
+        )
+    }
+}
+
+@Composable
+private fun MetricCard(label: String, value: String, modifier: Modifier = Modifier) {
+    Card(modifier = modifier) {
+        Column(Modifier.padding(12.dp)) {
+            Text(label, style = MaterialTheme.typography.bodySmall)
+            Text(value, style = MaterialTheme.typography.titleLarge)
+        }
+    }
+}
