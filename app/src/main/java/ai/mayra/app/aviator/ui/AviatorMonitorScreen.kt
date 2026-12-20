@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import ai.mayra.app.aviator.data.MultiplierAnalyzer
 import ai.mayra.app.aviator.data.RoundHistoryStore
+import ai.mayra.app.aviator.data.RoundDiagnosticsAnalyzer
 import ai.mayra.app.aviator.data.RoundRecord
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -55,9 +56,8 @@ fun AviatorMonitorScreen() {
     var multiplierInput by remember { mutableStateOf("") }
     var browserUrl by remember { mutableStateOf(START_URL) }
     var browserMessage by remember { mutableStateOf("StarkBet browser is ready.") }
-    val stats = remember(records.toList()) {
-        MultiplierAnalyzer.analyze(records)
-    }
+    val stats = remember(records.toList()) { MultiplierAnalyzer.analyze(records) }
+    val diagnostics = remember(records.toList()) { RoundDiagnosticsAnalyzer.analyze(records) }
 
     Scaffold { padding ->
         Column(
@@ -92,6 +92,7 @@ fun AviatorMonitorScreen() {
                     onInputChange = { multiplierInput = it },
                     records = records,
                     stats = stats,
+                    diagnostics = diagnostics,
                     onAdd = {
                         val value = multiplierInput.trim().removeSuffix("x").toDoubleOrNull()
                         if (value != null && value.isFinite() && value >= 1.0 && value <= 1_000_000.0) {
@@ -194,6 +195,7 @@ private fun AnalysisPanel(
     onInputChange: (String) -> Unit,
     records: List<RoundRecord>,
     stats: ai.mayra.app.aviator.data.MultiplierStats,
+    diagnostics: ai.mayra.app.aviator.data.RoundDiagnostics,
     onAdd: () -> Unit,
     onClear: () -> Unit
 ) {
@@ -228,6 +230,16 @@ private fun AnalysisPanel(
         MetricCard("2.00x or higher", "${"%.1f".format(Locale.US, stats.atLeastTwoXPercent)}%")
         MetricCard("5.00x or higher", "${"%.1f".format(Locale.US, stats.atLeastFiveXPercent)}%")
         MetricCard("10.00x or higher", "${"%.1f".format(Locale.US, stats.atLeastTenXPercent)}%")
+        Text("Recent pattern diagnostics", style = MaterialTheme.typography.titleMedium)
+        MetricCard("Last 20 rounds · 2x or higher", diagnostics.last20AtLeastTwoXPercent?.let { String.format(Locale.US, "%.1f%%", it) } ?: "Need more data")
+        MetricCard("Last 50 rounds · 2x or higher", diagnostics.last50AtLeastTwoXPercent?.let { String.format(Locale.US, "%.1f%%", it) } ?: "Need more data")
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MetricCard("Current below-2x streak", diagnostics.currentBelowTwoXStreak.toString(), Modifier.weight(1f))
+            MetricCard("Longest below-2x streak", diagnostics.longestBelowTwoXStreak.toString(), Modifier.weight(1f))
+        }
+        MetricCard("Adjacent-round correlation", diagnostics.lagOneCorrelation?.let { String.format(Locale.US, "%.3f", it) } ?: "Need more data")
+        MetricCard("Distribution entropy", diagnostics.bucketEntropyBits?.let { String.format(Locale.US, "%.2f bits", it) } ?: "Need more data")
+        Text("These checks look for historical structure and sample irregularities. A streak or correlation is not proof that the next round is due to rise or fall.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
         Text("Multiplier distribution", style = MaterialTheme.typography.titleMedium)
         listOf(
             "< 1.50x" to stats.underOnePointFive,
