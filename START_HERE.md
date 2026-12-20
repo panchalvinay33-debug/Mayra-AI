@@ -1,16 +1,18 @@
-# Mayra AI — START HERE
+# Mayra AV — START HERE
 
-> **Read this file first whenever work starts or resumes.** This branch is the personal-use Aviator Smart Monitor rebuild. The current source, exact CI evidence and the documents listed below are the project truth; do not rely on chat history alone.
+> **Read this file first whenever work starts or resumes.** This branch is the personal-use Mayra AV Aviator rebuild. The current source, exact CI evidence and the documents listed below are the project truth; do not rely on chat history alone.
 
 Last synchronized: **2026-12-20**  
 Active branch: `rebuild/aviator-smart-monitor`  
 Current draft PR: [#17](https://github.com/panchalvinay33-debug/Mayra-AI/pull/17) — open, Draft, unmerged  
-Last previously recorded code head: `5c11596b07b660dbb27c81e072b59e3aa03c61d6`  
-App display name: **Mayra AI**  
+Last previously recorded baseline code head: `5c11596b07b660dbb27c81e072b59e3aa03c61d6`  
+App display name: **Mayra AV**  
 Application ID: `ai.mayra.aviator`  
 Recovery branch: `backup/pre-aviator-rebuild-2026-12-20`
 
 ## 1. Binding project direction
+
+**Project isolation:** Only Mayra AV Aviator is active. Do not modify the legacy Mayra AI/Jarvis application, its `main` branch, branches or workflows.
 
 **Personal use only. Do not publish, distribute, market, monetize, or share the app/builds.** No Play Store or other app-store release, public download, external testers, or multi-user product work. See `docs/PRIVATE_OWNER_USE_CHARTER.md`; it overrides older generic release/distribution wording in legacy documents.
 
@@ -29,7 +31,7 @@ The older Mayra/Jarvis records describe the preserved legacy project and histori
 ## 3. Current implementation baseline
 
 Recorded in code through `5c11596b07b660dbb27c81e072b59e3aa03c61d6`:
-- separate Android package `ai.mayra.aviator`, display label Mayra AI;
+- separate Android package `ai.mayra.aviator`, display label Mayra AV;
 - HTTPS StarkBet WebView browser shell;
 - manual local round history (maximum 2,000 records);
 - descriptive multiplier statistics and rolling/sequence diagnostics;
@@ -62,7 +64,7 @@ A failed check must be diagnosed before unrelated feature work. Pending is not p
 
 ## 6. Smart browser / real-data research
 
-Read `docs/SMART_BROWSER_AND_REAL_DATA_RESEARCH.md`. The current WebView is a basic shell and starts at `https://starkbetwebsite.com/`. The owner has confirmed this base URL opens normally in Chrome. The full redirect chain remains unverified; do not expand the host allowlist or add data capture until redirects and permissions are reviewed. Data-source order is documented/permissioned feed → permitted visible UI → reviewed OCR → manual fallback. Do not inspect private endpoints or promise future-round prediction.
+Read `docs/SMART_BROWSER_AND_REAL_DATA_RESEARCH.md`. The current WebView is a browser now includes navigation controls and loading/error handling; it starts at `https://starkbetwebsite.com/`. The owner has confirmed this base URL opens normally in Chrome. The full redirect chain remains unverified; do not expand the host allowlist or add data capture until redirects and permissions are reviewed. Data-source order is documented/permissioned feed → permitted visible UI → reviewed OCR → manual fallback. Do not inspect private endpoints or promise future-round prediction.
 
 ## 7. Immediate next action
 
