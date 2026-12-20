@@ -92,3 +92,5 @@
 
 - Extracted StarkBet URL validation into pure-JVM `StarkBetUrlPolicy`, enforcing HTTPS, the owner-confirmed host/subdomain boundary, no embedded user-info and only default/443 ports. Added unit tests for accepted URLs, lookalike domains, insecure schemes, credential injection and unexpected ports; added the new test class to Aviator CI.
 - The browser now uses the same tested URL policy for manually entered navigation and WebView top-level redirects.
+
+- Navigation guard now applies only to top-level navigations; embedded third-party game frames/resources are not treated as browser address-bar destinations. This avoids breaking a game embedded in the approved site while preserving the top-level HTTPS host restriction.
