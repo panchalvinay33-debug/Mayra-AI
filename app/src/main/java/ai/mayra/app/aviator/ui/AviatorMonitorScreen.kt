@@ -168,6 +168,11 @@ private fun BrowserPanel(
             OutlinedButton(onClick = { webView?.reload() }) { Text("Reload") }
         }
         Text(message, style = MaterialTheme.typography.bodySmall)
+        Text(
+            "Privacy note: Mayra does not read or separately save your password. The website may keep its own sign-in session in Android WebView cookies. Sign in only if you trust the site.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.secondary
+        )
         AndroidView(
             modifier = Modifier.fillMaxWidth().weight(1f),
             factory = { viewContext ->
