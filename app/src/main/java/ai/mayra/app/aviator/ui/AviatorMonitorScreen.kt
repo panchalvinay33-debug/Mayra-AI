@@ -6,6 +6,11 @@ import android.webkit.WebSettings
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.SslErrorHandler
+import android.webkit.WebResourceError
+import android.webkit.WebResourceResponse
+import android.net.http.SslError
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,6 +25,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -72,7 +78,7 @@ fun AviatorMonitorScreen() {
                 .padding(padding)
                 .padding(horizontal = 16.dp, vertical = 12.dp)
         ) {
-            Text("Mayra AI", style = MaterialTheme.typography.headlineMedium)
+            Text("Mayra AV", style = MaterialTheme.typography.headlineMedium)
             Text("Aviator Smart Monitor", style = MaterialTheme.typography.titleMedium)
             Text(
                 "History and statistics only · no auto-betting",
@@ -146,6 +152,30 @@ private fun BrowserPanel(
     message: String
 ) {
     var webView by remember { mutableStateOf<WebView?>(null) }
+    var progress by remember { mutableStateOf(0) }
+    var isLoading by remember { mutableStateOf(false) }
+    var canGoBack by remember { mutableStateOf(false) }
+    var canGoForward by remember { mutableStateOf(false) }
+    var pageTitle by remember { mutableStateOf("StarkBet") }
+
+    fun refreshNavigationState(view: WebView?) {
+        canGoBack = view?.canGoBack() == true
+        canGoForward = view?.canGoForward() == true
+    }
+
+    fun isAllowedStarkBetUrl(rawUrl: String): Boolean {
+        val uri = runCatching { android.net.Uri.parse(rawUrl) }.getOrNull() ?: return false
+        val host = uri.host?.lowercase(Locale.ROOT) ?: return false
+        return uri.scheme.equals("https", ignoreCase = true) &&
+            (host == "starkbetwebsite.com" || host.endsWith(".starkbetwebsite.com")) &&
+            uri.userInfo == null
+    }
+
+    BackHandler(enabled = canGoBack) {
+        webView?.goBack()
+        refreshNavigationState(webView)
+    }
+
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(
             value = url,
@@ -154,22 +184,35 @@ private fun BrowserPanel(
             singleLine = true,
             label = { Text("StarkBet address") }
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Button(onClick = {
                 val normalized = url.trim()
-                val uri = runCatching { android.net.Uri.parse(normalized) }.getOrNull()
-                if (uri?.scheme == "https" && (uri.host == "starkbetwebsite.com" || uri.host?.endsWith(".starkbetwebsite.com") == true)) {
+                if (isAllowedStarkBetUrl(normalized)) {
                     webView?.loadUrl(normalized)
-                    onMessage("Loading StarkBet…")
+                    onMessage("Loading requested page…")
                 } else {
-                    onMessage("For safety, enter an HTTPS StarkBet address.")
+                    onMessage("Blocked: only HTTPS starkbetwebsite.com addresses are allowed.")
                 }
             }) { Text("Go") }
-            OutlinedButton(onClick = { webView?.reload() }) { Text("Reload") }
+            OutlinedButton(onClick = { webView?.goBack(); refreshNavigationState(webView) }, enabled = canGoBack) { Text("Back") }
+            OutlinedButton(onClick = { webView?.goForward(); refreshNavigationState(webView) }, enabled = canGoForward) { Text("Forward") }
         }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            OutlinedButton(onClick = {
+                if (isLoading) webView?.stopLoading() else webView?.reload()
+            }) { Text(if (isLoading) "Stop" else "Reload") }
+            OutlinedButton(onClick = {
+                webView?.loadUrl(START_URL)
+                onMessage("Returning to StarkBet home…")
+            }) { Text("Home") }
+        }
+        if (isLoading) {
+            LinearProgressIndicator(progress = { progress.coerceIn(0, 100) / 100f }, modifier = Modifier.fillMaxWidth())
+        }
+        Text(pageTitle, style = MaterialTheme.typography.labelLarge, maxLines = 1)
         Text(message, style = MaterialTheme.typography.bodySmall)
         Text(
-            "Privacy note: Mayra does not read or separately save your password. The website may keep its own sign-in session in Android WebView cookies. Sign in only if you trust the site.",
+            "Privacy: Mayra AV does not read or separately save passwords. The website may retain its own WebView session cookies. Sign in only if you trust the site.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.secondary
         )
@@ -185,31 +228,81 @@ private fun BrowserPanel(
                     settings.javaScriptCanOpenWindowsAutomatically = false
                     settings.setSupportMultipleWindows(false)
                     settings.safeBrowsingEnabled = true
-                    webChromeClient = WebChromeClient()
+                    webChromeClient = object : WebChromeClient() {
+                        override fun onProgressChanged(view: WebView?, newProgress: Int) {
+                            progress = newProgress
+                            isLoading = newProgress < 100
+                            if (newProgress == 100) refreshNavigationState(view)
+                        }
+
+                        override fun onReceivedTitle(view: WebView?, title: String?) {
+                            pageTitle = title?.take(100)?.ifBlank { "StarkBet" } ?: "StarkBet"
+                        }
+                    }
                     webViewClient = object : WebViewClient() {
                         override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean {
-                            val uri = request.url
-                            val host = uri.host.orEmpty()
-                            val allowed = uri.scheme == "https" &&
-                                (host == "starkbetwebsite.com" || host.endsWith(".starkbetwebsite.com"))
-                            if (!allowed) onMessage("Navigation outside the StarkBet HTTPS domain was blocked.")
+                            val target = request.url.toString()
+                            val allowed = isAllowedStarkBetUrl(target)
+                            if (!allowed) onMessage("Navigation blocked: destination is outside the approved HTTPS StarkBet host.")
                             return !allowed
                         }
 
+                        override fun onPageStarted(view: WebView?, pageUrl: String?, favicon: android.graphics.Bitmap?) {
+                            isLoading = true
+                            progress = 0
+                            pageUrl?.let(onUrlChange)
+                            onMessage("Connecting to StarkBet…")
+                        }
+
                         override fun onPageFinished(view: WebView?, pageUrl: String?) {
-                            onMessage("Page loaded. Round results are not read automatically in this first build.")
+                            isLoading = false
+                            progress = 100
+                            pageUrl?.let(onUrlChange)
+                            refreshNavigationState(view)
+                            onMessage("Page loaded. Completed-round results are not captured automatically.")
+                        }
+
+                        override fun onReceivedError(
+                            view: WebView?,
+                            request: WebResourceRequest?,
+                            error: WebResourceError?
+                        ) {
+                            if (request?.isForMainFrame == true) {
+                                isLoading = false
+                                onMessage("Page load failed (error ${error?.errorCode ?: -1}). Check connection and retry.")
+                            }
+                        }
+
+                        override fun onReceivedHttpError(
+                            view: WebView?,
+                            request: WebResourceRequest?,
+                            errorResponse: WebResourceResponse?
+                        ) {
+                            if (request?.isForMainFrame == true) {
+                                isLoading = false
+                                onMessage("Website returned HTTP ${errorResponse?.statusCode ?: -1}. You can retry or return Home.")
+                            }
+                        }
+
+                        override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler?, error: SslError?) {
+                            handler?.cancel()
+                            isLoading = false
+                            onMessage("Secure connection failed certificate validation. Navigation was cancelled.")
                         }
                     }
                     loadUrl(START_URL)
                     webView = this
                 }
-            },
+            }
         )
     }
+
     DisposableEffect(webView) {
         onDispose {
             webView?.apply {
                 stopLoading()
+                webChromeClient = null
+                webViewClient = WebViewClient()
                 loadUrl("about:blank")
                 removeAllViews()
                 destroy()
