@@ -158,3 +158,13 @@ Verified milestone: Android CI #1753; superseded by 0.2.1.
 
 - Created Kotlin/Jetpack Compose Android application.
 - Added stateful chat, replaceable assistant boundary, speech-to-text, text-to-speech and local deterministic assistant.
+
+
+## 2026-12-20 — Parallel Mayra AI Aviator Smart Monitor draft
+
+- Preserved the prior Mayra source on `backup/pre-aviator-rebuild-2026-12-20` and staged a separate branch plus Draft PR #17.
+- Added an isolated app identity `ai.mayra.aviator` with the Mayra AI display name.
+- Added StarkBet HTTPS browser shell, local manual round history and descriptive statistics.
+- Added rolling-window/streak/correlation/entropy diagnostics and a SHA-256 server-seed commitment checker.
+- Added targeted unit tests and a dedicated Android CI workflow.
+- No APK/device success is claimed until exact-head CI and physical validation pass. No automatic capture, next-round prediction or bet automation is implemented.
