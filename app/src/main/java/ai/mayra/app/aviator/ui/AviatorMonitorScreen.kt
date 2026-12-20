@@ -1,7 +1,6 @@
 package ai.mayra.app.aviator.ui
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebResourceRequest
@@ -56,7 +55,7 @@ fun AviatorMonitorScreen() {
     var multiplierInput by remember { mutableStateOf("") }
     var browserUrl by remember { mutableStateOf(START_URL) }
     var browserMessage by remember { mutableStateOf("StarkBet browser is ready.") }
-    val stats = remember(records.size, records.sumOf { it.multiplier }) {
+    val stats = remember(records.toList()) {
         MultiplierAnalyzer.analyze(records)
     }
 
@@ -82,7 +81,6 @@ fun AviatorMonitorScreen() {
             Spacer(Modifier.height(10.dp))
             if (selectedTab == 0) {
                 BrowserPanel(
-                    context = context,
                     url = browserUrl,
                     onUrlChange = { browserUrl = it },
                     onMessage = { browserMessage = it },
@@ -116,7 +114,6 @@ fun AviatorMonitorScreen() {
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 private fun BrowserPanel(
-    context: Context,
     url: String,
     onUrlChange: (String) -> Unit,
     onMessage: (String) -> Unit,
@@ -176,10 +173,9 @@ private fun BrowserPanel(
                     webView = this
                 }
             },
-            update = { webView = it }
         )
     }
-    DisposableEffect(Unit) {
+    DisposableEffect(webView) {
         onDispose {
             webView?.apply {
                 stopLoading()
