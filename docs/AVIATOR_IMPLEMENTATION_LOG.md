@@ -16,3 +16,19 @@
 - No physical-device test has been performed in this batch.
 - Round outcomes are not being captured automatically; current history is manual.
 - No next-round prediction, auto-betting or wager automation is implemented.
+
+
+## Batch 2 — Deeper diagnostics and fairness checks
+- Added rolling last-20/last-50 historical frequencies for results at or above 2x.
+- Added current and longest below-2x streak metrics.
+- Added adjacent-round Pearson correlation, bucket entropy and above/below-2x run count as descriptive diagnostics.
+- Added a Fairness tab that checks a revealed server seed against a pre-round SHA-256 commitment.
+- Added known-vector and mismatch unit tests for the SHA-256 verifier.
+- Extended CI's targeted unit-test list to include all three Aviator test classes.
+
+## Statistical and cryptographic limitations
+- A streak, correlation or entropy value is not a signal that the next result is due to change.
+- A server-seed SHA-256 commitment is a one-way commitment; it does not expose the seed before the round.
+- The commitment check validates the revealed seed against the saved hash. It does not predict the result or fully reconstruct the crash multiplier.
+- Automatic round capture remains unimplemented pending a documented and permitted data interface or provider-approved visible capture method.
+- Build/test status must be read from the latest GitHub Actions run; source commits alone do not prove a successful build.
