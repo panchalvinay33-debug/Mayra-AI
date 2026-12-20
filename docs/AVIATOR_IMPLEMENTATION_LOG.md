@@ -32,3 +32,12 @@
 - The commitment check validates the revealed seed against the saved hash. It does not predict the result or fully reconstruct the crash multiplier.
 - Automatic round capture remains unimplemented pending a documented and permitted data interface or provider-approved visible capture method.
 - Build/test status must be read from the latest GitHub Actions run; source commits alone do not prove a successful build.
+
+
+## Batch 3 — Input and persistence hardening
+- Added one shared round-record policy for multiplier parsing, finite/range checks, timestamp validation, newest-first normalization and the 2,000-record storage cap.
+- Reused the same parser for the Analysis tab's Add-button enablement and save action, preventing UI/storage validation drift.
+- Hardened history loading to skip malformed JSON array entries individually and normalize legacy/corrupt records rather than accepting invalid multipliers or timestamps.
+- Added unit coverage for suffix/whitespace parsing, malformed and non-finite values, lower/upper bounds, invalid persisted records, ordering, storage cap and same-timestamp distinct rounds.
+- Added the new policy test class to the dedicated Aviator CI test selection.
+- Validation status for this batch: pending the latest exact-head GitHub Actions compile/test/lint run. No APK or physical-device pass is claimed.
