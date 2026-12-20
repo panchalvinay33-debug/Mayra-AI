@@ -189,3 +189,16 @@ This addendum records the separate Aviator-only project. It does not replace or 
 - Owner confirmed `https://starkbetwebsite.com/` opens in Chrome; full redirect chain remains unverified.
 - Verification: code committed, but exact-head CI/build and physical-device tests still pending. Do not claim this batch passed until evidence is available.
 - Next: run exact-head Android CI, fix failures, review diff and then device-test browser navigation and redirects.
+
+
+### Mayra AV browser hardening checkpoint — 2026-12-20
+
+- Active branch: `rebuild/aviator-smart-monitor`; Draft PR #17, title **Draft: Mayra AV — Personal Aviator Monitor**.
+- Display name: **Mayra AV**; application ID: `ai.mayra.aviator`.
+- Owner confirmed `https://starkbetwebsite.com/` opens in Chrome. Redirect hosts remain unverified.
+- Browser features committed: Back/Forward, Android Back, Stop/Reload/Home, address/title sync, loading progress, main-frame network/HTTP error reporting, TLS fail-closed behavior, top-level navigation allowlist while permitting embedded game frames.
+- Added pure-JVM `StarkBetUrlPolicy` and tests for allowed host/subdomains, lookalike domains, insecure schemes, user-info injection and unexpected ports.
+- Updated CI app-label assertion to expect Mayra AV and included URL policy tests.
+- Latest recorded source checkpoint before this snapshot update: `4c03a92fe12f8336000cb3b303f386ee1bea265a`; verify actual branch head and exact-head CI before resuming.
+- Automated validation for the latest final head has not yet been confirmed; no APK or device pass is claimed.
+- Legacy Mayra AI/Jarvis app, `main`, its workflows and branches remain out of scope and were not intentionally edited in this work.
