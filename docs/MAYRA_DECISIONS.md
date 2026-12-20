@@ -283,3 +283,14 @@ Sherpa-ONNX is the preferred first Android neural inference runtime because it s
 Indic Parler-TTS and IndicF5 remain quality/research candidates, not immediate Mayra dependencies, because their current mobile cost/workflow is materially heavier.
 
 No neural pack is promoted until exact model hash/version/license, Hindi/Hinglish quality, latency, RAM, storage, battery, thermal, dismissal and lock-screen privacy all pass on the Motorola. J2 does not gain Internet merely to fetch a model; the first model experiment must stay isolated and explicit.
+
+
+---
+
+## ADR-030 — Isolate Aviator Smart Monitor as a separate experimental package
+
+**Status:** Accepted for draft implementation; release/promotion pending
+
+The Aviator Smart Monitor is staged on `rebuild/aviator-smart-monitor` as a separate application ID `ai.mayra.aviator`, while retaining the Mayra AI display label. The pre-rebuild repository state is preserved on `backup/pre-aviator-rebuild-2026-12-20`; the default branch is not replaced by this draft.
+
+The first scope is an HTTPS StarkBet browser, locally recorded round history, descriptive rolling-window and sequence diagnostics, and a SHA-256 check of a revealed server seed against a pre-round commitment. It must not claim that past outcomes or a one-way commitment reveal the next crash point. It must not place bets, capture credentials, bypass access controls or scrape private endpoints. Automatic capture may be considered only through a documented/permissioned provider interface or approved visible-data method. Promotion requires green CI/governance, physical-device validation, privacy review and explicit owner approval.
