@@ -177,3 +177,18 @@ This lane is the only active scope requested by the owner. The legacy Mayra AI/J
 - Domain allowlist remains HTTPS `starkbetwebsite.com` and its subdomains. Redirect hosts are not yet independently verified; no expansion made.
 - Next gate: exact-head Android build/unit tests/lint and diff audit. If green, test the owner-confirmed URL and redirect behavior on device.
 - Do not modify old Mayra AI/Jarvis `main`, its app, branches or workflows.
+
+## Mayra AV isolation and CI repair gate — 2026-12-20
+
+The active personal-use lane is Mayra AV only. The current branch head at audit time was `cf9e8a986e3a391ada551207368820119fca243c`; PR #17 remains open, Draft and unmerged.
+
+| Gate | Status | Evidence / next action |
+|---|---|---|
+| Exact-head CI diagnosis | DONE | Aviator CI #50660097121 and Android CI #50660097129 both failed compiling `RoundRecordPolicyTest.kt` nullable parser assertions; Governance #50660097079 rejected the Mayra AV START_HERE title. |
+| Repair test assertions | CODE COMMITTED — RETEST REQUIRED | Explicitly unwrap parser values in valid-input assertions; rerun both CI workflows. |
+| Repair branch-aware governance validation | CODE COMMITTED — RETEST REQUIRED | Validator now accepts the Mayra AV handover format while retaining the legacy Mayra AI path. |
+| Separate Mayra AV build isolation | BLOCKED / NOT IMPLEMENTED | Current PR changes shared `:app` manifest and application ID; design a dedicated `:mayra-av` module and prove legacy `:app` config remains intact before merge consideration. |
+| APK identity/artifact | NOT VERIFIED | Prior CI skipped identity verification and artifact upload after test compilation failed. |
+| Owner-device validation | NOT STARTED | Only after exact-head CI and isolation gates pass. |
+
+**Isolation rule:** Do not merge PR #17 in its current architecture. `main` remains at `ce3b25630601c40575a76137d6285110d2512c74` and was not modified by this work. A separate module/build path is required; no legacy app feature work is authorized.
