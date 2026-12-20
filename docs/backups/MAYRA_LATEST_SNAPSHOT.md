@@ -171,3 +171,21 @@ GitHub reported the repository visibility as public on 2026-12-20. This document
 - Data-source order: documented/permissioned feed → permitted visible UI → OCR with review → manual fallback.
 - Spribe fairness documentation supports retrospective verification concepts; it does not reveal the future result. Full game-specific multiplier reproduction remains unproven.
 - No code changes were made in this research batch; automated capture remains unimplemented.
+
+
+---
+
+## Addendum — Mayra AV Aviator active branch (2026-12-20)
+
+This addendum records the separate Aviator-only project. It does not replace or modify the historical Mayra AI/Jarvis snapshot above.
+
+- Product name: **Mayra AV**
+- Active branch: `rebuild/aviator-smart-monitor`
+- Draft PR: #17, keep Draft and unmerged
+- Application ID: `ai.mayra.aviator` (unchanged)
+- Scope: personal Aviator monitor only; no publication, distribution, marketing or multi-user features.
+- Isolation: do not modify legacy Mayra AI/Jarvis `main`, branches, workflows or app.
+- Current browser change: navigation Back/Forward, hardware Back, Stop/Reload/Home, URL/title synchronization, progress, main-frame network/HTTP error messages and TLS fail-closed handling. Host allowlist remains HTTPS `starkbetwebsite.com` and subdomains only.
+- Owner confirmed `https://starkbetwebsite.com/` opens in Chrome; full redirect chain remains unverified.
+- Verification: code committed, but exact-head CI/build and physical-device tests still pending. Do not claim this batch passed until evidence is available.
+- Next: run exact-head Android CI, fix failures, review diff and then device-test browser navigation and redirects.
