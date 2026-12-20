@@ -294,3 +294,16 @@ No neural pack is promoted until exact model hash/version/license, Hindi/Hinglis
 The Aviator Smart Monitor is staged on `rebuild/aviator-smart-monitor` as a separate application ID `ai.mayra.aviator`, while retaining the Mayra AI display label. The pre-rebuild repository state is preserved on `backup/pre-aviator-rebuild-2026-12-20`; the default branch is not replaced by this draft.
 
 The first scope is an HTTPS StarkBet browser, locally recorded round history, descriptive rolling-window and sequence diagnostics, and a SHA-256 check of a revealed server seed against a pre-round commitment. It must not claim that past outcomes or a one-way commitment reveal the next crash point. It must not place bets, capture credentials, bypass access controls or scrape private endpoints. Automatic capture may be considered only through a documented/permissioned provider interface or approved visible-data method. Promotion requires green CI/governance, physical-device validation, privacy review and explicit owner approval.
+
+
+---
+
+## ADR-031 — Aviator Monitor is personal-use only; no publication or distribution
+
+**Status:** Accepted by owner on 2026-12-20
+
+Mayra AI Aviator Smart Monitor exists solely for the owner's personal use. App-store publication, public downloads, APK/AAB distribution, external testers, marketing, monetization, multi-user features and external sharing are out of scope. Build artifacts are for the owner's own install and verification only. Any change to this scope requires explicit owner approval.
+
+Execution is task-gated: define acceptance criteria, inspect, plan, implement one coherent change, test, review, update the implementation log/roadmap/snapshot/START_HERE and record exact evidence before moving to the next task.
+
+The repository was observed as public on the decision date. App non-publication does not make source private; the owner must change repository visibility to Private in GitHub settings if source confidentiality is required. No visibility change is implied by this ADR.
