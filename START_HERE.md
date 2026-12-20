@@ -60,7 +60,11 @@ Work one bounded task at a time:
 
 A failed check must be diagnosed before unrelated feature work. Pending is not passed. CI success is not physical-device success.
 
-## 6. Immediate next action
+## 6. Smart browser / real-data research
+
+Read `docs/SMART_BROWSER_AND_REAL_DATA_RESEARCH.md`. The current WebView is a basic shell and hardcodes `https://starkbetwebsite.com/`, which has not been verified as the owner's actual StarkBet domain. Confirm the exact public URL before changing the allowlist or login flow. Data-source order is documented/permissioned feed → permitted visible UI → reviewed OCR → manual fallback. Do not inspect private endpoints or promise future-round prediction.
+
+## 7. Immediate next action
 
 1. Re-check current PR #17 head and all relevant workflows.
 2. Resolve any failing or still-pending build/test/governance checks on that exact head.
@@ -70,10 +74,10 @@ A failed check must be diagnosed before unrelated feature work. Pending is not p
 6. Investigate round-history capture only through documented/public or explicitly permissioned interfaces.
 7. Evaluate any statistical claim only with reproducible out-of-sample testing; do not promise prediction.
 
-## 7. Privacy warning — repository visibility
+## 8. Privacy warning — repository visibility
 
 GitHub reported this repository as **public** on 2026-12-20. Not publishing the APK does **not** make the source private. If the source itself must not be visible to others, change the repository visibility to **Private** in GitHub settings and verify it. This branch update does not change repository visibility. Never commit passwords, tokens, payment data, private keys or session cookies.
 
-## 8. Branch protection
+## 9. Branch protection
 
 Keep PR #17 Draft and unmerged. Keep `main` and the pre-rebuild backup unchanged. No public release, app-store submission, distribution or external sharing is authorized.
