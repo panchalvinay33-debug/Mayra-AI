@@ -255,14 +255,15 @@ private fun AnalysisPanel(
         MetricCard("5.00x or higher", "${"%.1f".format(Locale.US, stats.atLeastFiveXPercent)}%")
         MetricCard("10.00x or higher", "${"%.1f".format(Locale.US, stats.atLeastTenXPercent)}%")
         Text("Recent pattern diagnostics", style = MaterialTheme.typography.titleMedium)
-        MetricCard("Last 20 rounds · 2x or higher", diagnostics.last20AtLeastTwoXPercent?.let { String.format(Locale.US, "%.1f%%", it) } ?: "Need more data")
-        MetricCard("Last 50 rounds · 2x or higher", diagnostics.last50AtLeastTwoXPercent?.let { String.format(Locale.US, "%.1f%%", it) } ?: "Need more data")
+        MetricCard("Last 20 window (n=${minOf(stats.totalRounds, 20)}) · 2x+", diagnostics.last20AtLeastTwoXPercent?.let { String.format(Locale.US, "%.1f%%", it) } ?: "Need more data")
+        MetricCard("Last 50 window (n=${minOf(stats.totalRounds, 50)}) · 2x+", diagnostics.last50AtLeastTwoXPercent?.let { String.format(Locale.US, "%.1f%%", it) } ?: "Need more data")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             MetricCard("Current below-2x streak", diagnostics.currentBelowTwoXStreak.toString(), Modifier.weight(1f))
             MetricCard("Longest below-2x streak", diagnostics.longestBelowTwoXStreak.toString(), Modifier.weight(1f))
         }
         MetricCard("Adjacent-round correlation", diagnostics.lagOneCorrelation?.let { String.format(Locale.US, "%.3f", it) } ?: "Need more data")
         MetricCard("Distribution entropy", diagnostics.bucketEntropyBits?.let { String.format(Locale.US, "%.2f bits", it) } ?: "Need more data")
+        MetricCard("Runs above/below 2x", diagnostics.runsAboveBelowTwoX.toString())
         Text("These checks look for historical structure and sample irregularities. A streak or correlation is not proof that the next round is due to rise or fall.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
         Text("Multiplier distribution", style = MaterialTheme.typography.titleMedium)
         listOf(
