@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.foundation.layout.Arrangement
@@ -155,8 +156,18 @@ private fun BrowserPanel(
                     settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                     settings.javaScriptCanOpenWindowsAutomatically = false
                     settings.setSupportMultipleWindows(false)
+                    settings.safeBrowsingEnabled = true
                     webChromeClient = WebChromeClient()
                     webViewClient = object : WebViewClient() {
+                        override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean {
+                            val uri = request.url
+                            val host = uri.host.orEmpty()
+                            val allowed = uri.scheme == "https" &&
+                                (host == "starkbetwebsite.com" || host.endsWith(".starkbetwebsite.com"))
+                            if (!allowed) onMessage("Navigation outside the StarkBet HTTPS domain was blocked.")
+                            return !allowed
+                        }
+
                         override fun onPageFinished(view: WebView?, pageUrl: String?) {
                             onMessage("Page loaded. Round results are not read automatically in this first build.")
                         }
