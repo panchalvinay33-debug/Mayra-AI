@@ -48,3 +48,13 @@
 - Corrected the product plan so it does not imply that website session state is never persisted.
 - This is a disclosure improvement; it does not disable website cookies or change login behavior.
 - Latest exact-head CI validation remains pending.
+
+
+## Batch 5 — Personal-use scope and project operating rules (2026-12-20)
+- Owner clarified that Mayra AI Aviator Monitor is solely for personal use; publication, app-store submission, distribution, external sharing, marketing, monetization and multi-user product work are out of scope.
+- Added `docs/PRIVATE_OWNER_USE_CHARTER.md` as the binding scope, privacy and work-discipline record.
+- Replaced `START_HERE.md` with an Aviator-branch handover that identifies the active branch, baseline, reading order, current verification caveats and immediate next actions.
+- Aligned README and product plan with the personal-only objective and added owner-device acceptance criteria.
+- Required one-task-at-a-time completion: inspect → plan → implement → test → review diff → update records → record evidence → next task.
+- Repository visibility was observed as public; no visibility change was made. The owner must switch it to Private in GitHub settings if source confidentiality is required.
+- Documentation commit SHAs are recorded in GitHub history; exact latest head and CI must be re-checked after this documentation batch.
