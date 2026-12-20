@@ -127,3 +127,37 @@ Install exact stable owner APK from Stable Owner Alpha #16 side-by-side with the
 - Not implemented: automatic round capture, next-round prediction, bet placement or wager automation.
 - Validation: latest Android CI and governance status must be read from Draft PR #17; no successful APK or device test is claimed by this snapshot.
 - Keep canonical Mayra baseline and protected branches unchanged until owner explicitly approves a promotion plan.
+
+
+---
+
+# Personal Aviator Monitor — current owner-use snapshot (2026-12-20)
+
+## Scope and authority
+The active branch is a personal-use-only Mayra AI Aviator Smart Monitor. Binding rules: `docs/PRIVATE_OWNER_USE_CHARTER.md`. No publication, app-store submission, APK/AAB distribution, marketing, external sharing, external testers or multi-user product work.
+
+## Source and branch
+- Branch: `rebuild/aviator-smart-monitor`
+- Draft PR: #17, open and unmerged
+- Last previously recorded code head before the documentation batch: `5c11596b07b660dbb27c81e072b59e3aa03c61d6`
+- App ID: `ai.mayra.aviator`; display name: Mayra AI
+- Recovery branch: `backup/pre-aviator-rebuild-2026-12-20`
+- Re-read the live PR head and Actions before relying on this snapshot; documentation commits create a newer head.
+
+## Implemented before this documentation batch
+HTTPS WebView shell; manual local round history capped at 2,000; descriptive statistics; rolling/sequence diagnostics; SHA-256 seed commitment comparison; shared multiplier validation and history normalization; targeted unit tests; privacy disclosure for website-managed WebView cookies.
+
+## Not yet proven
+Latest exact-head CI; successful APK artifact; manifest audit on the final head; physical install/device acceptance; automatic history capture; any out-of-sample predictive value. Do not claim these until evidence exists.
+
+## Current ordered next steps
+1. Inspect latest branch head and exact-head workflow status after the documentation commits.
+2. Diagnose and fix all failed/pending build, unit-test, lint or governance checks.
+3. Verify whether the workflow produced an APK artifact and record its run/source provenance.
+4. Audit permissions, WebView host restrictions, session handling and data persistence.
+5. Only after automated gates pass, install on the owner's own Android device and run the acceptance checklist.
+6. Investigate only documented/public/permissioned history capture; otherwise retain manual entry.
+7. Keep the statistical display descriptive unless rigorous held-out testing demonstrates reproducible value.
+
+## Repository confidentiality
+GitHub reported the repository visibility as public on 2026-12-20. This documentation batch did not change visibility. Make the repository Private in GitHub settings if the source itself must not be visible to others. Never commit secrets or personal data.
