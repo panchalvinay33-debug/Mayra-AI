@@ -8,9 +8,9 @@ import org.junit.Test
 class RoundRecordPolicyTest {
     @Test
     fun parsesValidMultipliersWithOptionalSuffixAndWhitespace() {
-        assertEquals(2.35, RoundRecordPolicy.parseMultiplier(" 2.35x "), 0.0)
-        assertEquals(1.0, RoundRecordPolicy.parseMultiplier("1"), 0.0)
-        assertEquals(1_000_000.0, RoundRecordPolicy.parseMultiplier("1000000X"), 0.0)
+        assertEquals(2.35, RoundRecordPolicy.parseMultiplier(" 2.35x ")!!, 0.0)
+        assertEquals(1.0, RoundRecordPolicy.parseMultiplier("1")!!, 0.0)
+        assertEquals(1_000_000.0, RoundRecordPolicy.parseMultiplier("1000000X")!!, 0.0)
     }
 
     @Test
