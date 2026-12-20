@@ -41,9 +41,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p build
           APK="$(find app/build/outputs/apk/debug -name '*.apk' -type f | head -n 1)"
           AAPT="$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1)"
           test -n "$APK"
+          test -n "$AAPT"
           "$AAPT" dump badging "$APK" | tee build/aviator-apk-badging.txt
           "$AAPT" dump permissions "$APK" | tee build/aviator-apk-permissions.txt
           grep -Fq "package: name='ai.mayra.aviator'" build/aviator-apk-badging.txt
