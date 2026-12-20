@@ -41,3 +41,10 @@
 - Added unit coverage for suffix/whitespace parsing, malformed and non-finite values, lower/upper bounds, invalid persisted records, ordering, storage cap and same-timestamp distinct rounds.
 - Added the new policy test class to the dedicated Aviator CI test selection.
 - Validation status for this batch: pending the latest exact-head GitHub Actions compile/test/lint run. No APK or physical-device pass is claimed.
+
+
+## Batch 4 — Embedded browser privacy clarity
+- Added an in-app notice explaining that Mayra does not read or separately save passwords, while Android WebView may retain the website's own session cookies.
+- Corrected the product plan so it does not imply that website session state is never persisted.
+- This is a disclosure improvement; it does not disable website cookies or change login behavior.
+- Latest exact-head CI validation remains pending.
