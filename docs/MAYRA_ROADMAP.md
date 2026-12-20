@@ -153,7 +153,7 @@ Complete each row's acceptance gate before starting the next row. A failure retu
 
 | Order | Task | Status | Gate |
 |---|---|---|---|
-| B1 | Confirm exact owner-used StarkBet URL and redirects | BLOCKED ON OWNER URL | Confirmed public URL; no private session token |
+| B1 | Confirm exact owner-used StarkBet URL and redirects | PARTIAL — OWNER URL CONFIRMED; REDIRECT AUDIT PENDING | Owner confirmed `https://starkbetwebsite.com/` opens in Chrome; downstream redirects still need review |
 | B2 | Harden browser navigation, progress, errors, lifecycle and session controls | PENDING | Unit/instrumentation checks and manual device verification |
 | B3 | Check provider/operator documented or permissioned data source | RESEARCH IN PROGRESS | Written/documented authorization and schema |
 | B4 | Evaluate visible UI capture feasibility | BLOCKED ON B1–B3 | Site terms allow it; capture only visible completed-round fields |
