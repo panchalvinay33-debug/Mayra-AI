@@ -34,11 +34,11 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "ai.mayra.app"
+        applicationId = "ai.mayra.aviator"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
-        versionName = "0.2.2"
+        versionCode = 1
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "VOICE_SESSION_RECOGNITION_ENABLED", "false")
     }
