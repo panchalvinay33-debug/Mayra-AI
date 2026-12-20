@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-20  
 **Scope:** Personal-use Mayra AI Aviator Smart Monitor  
-**Status:** Research baseline; implementation not yet started
+**Status:** Owner URL confirmed; redirect verification and browser-hardening implementation pending
 
 ## Executive summary
 
@@ -69,7 +69,7 @@ Data quality rules:
 - Keep data local and disclose exactly what is retained.
 
 ## Acceptance gates
-1. Owner confirms the exact site URL.
+1. Owner confirms the exact site URL. **DONE:** owner supplied the base URL and confirmed normal Chrome loading; redirect chain still needs review.
 2. Browser domain and redirect allowlist is reviewed and tested.
 3. Browser navigation/lifecycle/error/session tests pass.
 4. A documented/permissioned source is identified, or a visible-UI/OCR method is proven permitted.
@@ -79,7 +79,7 @@ Data quality rules:
 
 ## Immediate blocker / owner input
 
-The source currently hardcodes `https://starkbetwebsite.com/`. The owner must provide the exact StarkBet URL they personally use (copy the address from their browser's address bar, including the initial domain). Do not send a password, OTP, session link with private tokens, or account details. A public home/login URL is sufficient.
+The owner supplied `https://starkbetwebsite.com/` and confirmed that it opens the StarkBet site normally in Chrome. This confirms the owner-used starting URL, not the complete redirect chain, ownership of every downstream host, or permission for automated data access. The web checker could not independently load the domain. Keep the current exact-host restriction; do not add redirect hosts until observed and reviewed. Do not retain the tracking query parameters from the supplied link.
 
 ## Research references
 
