@@ -168,3 +168,10 @@ Verified milestone: Android CI #1753; superseded by 0.2.1.
 - Added rolling-window/streak/correlation/entropy diagnostics and a SHA-256 server-seed commitment checker.
 - Added targeted unit tests and a dedicated Android CI workflow.
 - No APK/device success is claimed until exact-head CI and physical validation pass. No automatic capture, next-round prediction or bet automation is implemented.
+
+
+## 2026-12-20 — Personal-use-only scope established
+- Owner confirmed Mayra AI Aviator Monitor is solely for personal use, not publication or sharing.
+- Added binding private owner-use charter and synchronized the active handover, README, product plan, implementation log, roadmap, latest snapshot and decisions.
+- Established one-task-at-a-time completion gates and mandatory evidence/documentation updates.
+- Recorded that GitHub repository visibility is currently public and requires a separate owner action to make source private.
