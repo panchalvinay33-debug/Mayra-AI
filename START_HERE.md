@@ -5,7 +5,7 @@
 Last synchronized: **2026-12-20**  
 Active branch: `rebuild/aviator-smart-monitor`  
 Current draft PR: [#17](https://github.com/panchalvinay33-debug/Mayra-AI/pull/17) — open, Draft, unmerged  
-Last previously recorded baseline code head: `5c11596b07b660dbb27c81e072b59e3aa03c61d6`  
+Previous baseline before Mayra AV browser hardening: `5c11596b07b660dbb27c81e072b59e3aa03c61d6`  
 App display name: **Mayra AV**  
 Application ID: `ai.mayra.aviator`  
 Recovery branch: `backup/pre-aviator-rebuild-2026-12-20`
@@ -32,17 +32,19 @@ The older Mayra/Jarvis records describe the preserved legacy project and histori
 
 Recorded in code through `5c11596b07b660dbb27c81e072b59e3aa03c61d6`:
 - separate Android package `ai.mayra.aviator`, display label Mayra AV;
-- HTTPS StarkBet WebView browser shell;
+- Mayra AV display name, HTTPS StarkBet WebView browser shell with Back/Forward/Stop/Reload/Home, URL/title synchronization, loading progress and main-frame error handling;
 - manual local round history (maximum 2,000 records);
 - descriptive multiplier statistics and rolling/sequence diagnostics;
 - SHA-256 revealed-seed vs saved-commitment check;
-- shared multiplier validation and malformed-history hardening;
+- shared multiplier validation, malformed-history hardening and tested StarkBet URL allowlist policy;
 - privacy notice explaining that the website may retain its own WebView session cookies;
 - targeted unit tests and a dedicated Aviator CI workflow.
 
 Not yet claimed: automatic round capture, reliable next-round prediction, successful latest-head CI, APK/device validation, or any betting automation.
 
 ## 4. Current verification status
+
+Mayra AV browser hardening and URL-policy tests have been committed. The latest branch head must be checked for its own completed Aviator CI run before claiming compile/test/lint success; previous or unrelated main-branch runs do not validate this branch. Physical-device verification is also pending.
 
 At the last recorded checkpoint, workflows for the recorded head were queued/in progress. Re-check GitHub Actions for the **current exact branch head** before reporting status. Do not assume an older green run validates a newer commit. The scheduled CI watcher checks the branch/PR and reports once the relevant checks finish.
 
