@@ -76,3 +76,14 @@
 - This confirms the owner's starting URL, not downstream redirect ownership or authorization for automated data access. Independent web access to the domain was unavailable, so the redirect chain remains unverified.
 - Kept the existing HTTPS exact-domain/subdomain restriction; no additional hosts were allowlisted and no login/data-capture behavior was added.
 - Next bounded task: implement browser navigation/progress/error/lifecycle hardening, then verify redirects on the owner's device before any allowlist expansion.
+
+
+## Batch 8 — Mayra AV rename and browser navigation hardening (2026-12-20)
+- Owner renamed the Aviator-only app to **Mayra AV** and explicitly restricted active work to this branch/project. Legacy Mayra AI/Jarvis app, main branch, workflows and other branches are out of scope and were not edited.
+- Changed Android launcher label in the Aviator manifest and in-app heading to Mayra AV. Kept application ID `ai.mayra.aviator` unchanged to avoid unnecessary package identity changes.
+- Added WebView Back/Forward controls and Android system Back handling; added Stop/Reload/Home controls.
+- Added address-bar synchronization on page start/finish, page title display, and WebChromeClient loading progress.
+- Added main-frame network and HTTP error messages. TLS certificate errors now fail closed by cancelling the navigation.
+- Kept the HTTPS allowlist restricted to `starkbetwebsite.com` and its subdomains; no new redirect hosts, capture scripts, private endpoint access or automated round collection were added.
+- Updated README, private-use charter, product plan, decision log, changelog, roadmap, latest snapshot and START_HERE to record Mayra AV naming and strict separation from legacy Mayra AI.
+- Validation status: source changes committed, but exact final-head CI/compile/lint and physical-device browser verification are still pending. Do not mark this batch as passed until those checks complete.
