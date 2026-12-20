@@ -35,7 +35,7 @@ jobs:
       - name: Compile, test, lint and assemble
         run: |
           gradle --no-daemon :app:compileDebugKotlin :app:lintDebug :app:assembleDebug --stacktrace --console=plain
-          gradle --no-daemon :app:testDebugUnitTest --tests=ai.mayra.app.aviator.data.MultiplierAnalyzerTest --tests=ai.mayra.app.aviator.data.RoundDiagnosticsAnalyzerTest --tests=ai.mayra.app.aviator.data.SeedCommitmentVerifierTest --stacktrace --console=plain
+          gradle --no-daemon :app:testDebugUnitTest --tests=ai.mayra.app.aviator.data.MultiplierAnalyzerTest --tests=ai.mayra.app.aviator.data.RoundDiagnosticsAnalyzerTest --tests=ai.mayra.app.aviator.data.SeedCommitmentVerifierTest --tests=ai.mayra.app.aviator.data.RoundRecordPolicyTest --stacktrace --console=plain
 
       - name: Verify debug APK identity
         shell: bash
