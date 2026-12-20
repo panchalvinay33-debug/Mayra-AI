@@ -116,3 +116,14 @@ No device success is claimed yet for `.owner`; the old `.alpha` device proof rem
 ## Immediate next action
 
 Install exact stable owner APK from Stable Owner Alpha #16 side-by-side with the working `.alpha`, complete the physical owner-package launcher/assistant checks, then produce a second stable-owner build to prove direct update-over-update continuity before resuming J5 protected promotion.
+
+
+## Parallel Aviator experiment snapshot — 2026-12-20
+
+- Work branch: `rebuild/aviator-smart-monitor`; Draft PR #17; not merged.
+- Recovery branch: `backup/pre-aviator-rebuild-2026-12-20`.
+- App display name: Mayra AI; isolated application ID: `ai.mayra.aviator`.
+- Implemented: StarkBet HTTPS WebView shell, manual multiplier history persisted locally, descriptive stats, rolling-window/streak/correlation/entropy diagnostics, SHA-256 server-seed commitment verifier and targeted unit tests.
+- Not implemented: automatic round capture, next-round prediction, bet placement or wager automation.
+- Validation: latest Android CI and governance status must be read from Draft PR #17; no successful APK or device test is claimed by this snapshot.
+- Keep canonical Mayra baseline and protected branches unchanged until owner explicitly approves a promotion plan.
