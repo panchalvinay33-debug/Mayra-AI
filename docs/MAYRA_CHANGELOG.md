@@ -184,3 +184,10 @@ Verified milestone: Android CI #1753; superseded by 0.2.1.
 - Kept navigation restricted to HTTPS `starkbetwebsite.com` and its subdomains; no new redirect hosts or automatic data capture were added.
 - Scope explicitly excludes the legacy Mayra AI/Jarvis application. Only `rebuild/aviator-smart-monitor` and Draft PR #17 are in scope.
 - Automated build/test and physical-device validation are pending; this is not yet marked as a verified browser release.
+
+## 2026-12-20 — CI failure diagnosis and Mayra AV governance repair
+
+- Diagnosed Aviator/Android CI failures to nullable values in valid-input assertions in `RoundRecordPolicyTest.kt`; repaired assertions by unwrapping known-valid parse results.
+- Diagnosed Governance failure to a hard-coded legacy Mayra AI START_HERE title; updated the validator to support the Mayra AV branch handover without removing the legacy validation path.
+- Audited the branch diff against `main` and identified a merge-blocking isolation risk: shared `:app` manifest/application ID are replaced on the feature branch. A dedicated Mayra AV module is required before merge.
+- All repairs are on `rebuild/aviator-smart-monitor`; new CI evidence is pending. No legacy `main` change, merge, APK distribution or device pass is claimed.
