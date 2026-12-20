@@ -126,3 +126,24 @@ Idea/Decision/Blueprint/Roadmap/Preflight → coherent implementation → CI/pac
 This is a separate experimental branch, not a replacement of the canonical Mayra/Jarvis roadmap or a promoted release. Work is staged on `rebuild/aviator-smart-monitor`, with Draft PR #17 and a pre-rebuild backup branch. The app identity is isolated as `ai.mayra.aviator` while the display name remains Mayra AI.
 
 Current implemented scope: StarkBet HTTPS browser shell, local manual round history, descriptive statistics, rolling windows/streak/correlation/entropy diagnostics, and SHA-256 server-seed commitment checking. Pending gates: run complete Android CI and governance on the final head, validate the app on the owner's device, and determine whether a documented/permissioned live-history interface exists. No prediction, auto-betting or automatic capture is claimed.
+
+
+---
+
+## Personal Aviator Monitor execution lane — 2026-12-20
+
+**Authority:** `docs/PRIVATE_OWNER_USE_CHARTER.md`. The older Jarvis/J5–J10 roadmap above is historical context for the preserved legacy app; it is not the active scope of this branch.
+
+| Order | Task | Status | Completion gate |
+|---|---|---|---|
+| 1 | Personal-only scope and documentation charter | DONE (docs committed; exact head/CI recheck pending) | Charter, START_HERE, README and product plan aligned |
+| 2 | Exact-head Android/Aviator CI + governance | IN PROGRESS / RECHECK REQUIRED | All relevant workflows conclude; failed jobs diagnosed; artifact existence verified |
+| 3 | Manifest, permissions and source diff audit | PENDING | Exact source reviewed; no unjustified permissions or unrelated changes |
+| 4 | Owner-device install and functional test | BLOCKED ON 2–3 | Install/launch, WebView, local history, restart, clear history and failure behavior verified |
+| 5 | Approved round-history capture feasibility | NOT STARTED | Public/documented/permissioned route only; otherwise keep manual entry |
+| 6 | Data-quality and statistical evaluation | BLOCKED ON 5 | Reproducible dataset, held-out validation and false-positive reporting |
+| 7 | Personal-use hardening and final handover | PENDING | Privacy, recovery, UX and all documents synchronized |
+
+### Execution rule
+
+Complete each row's acceptance gate before starting the next row. A failure returns the work to diagnosis and repair; it does not justify starting unrelated features. Never mark pending work complete. No publication/distribution task exists.
