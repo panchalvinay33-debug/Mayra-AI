@@ -12,7 +12,7 @@ A focused Android companion for opening the user's chosen StarkBet Aviator page 
 - Average, median, historical threshold frequencies and multiplier buckets
 - Rolling 20/50-round comparisons, streak analysis, lag-one correlation and bucket entropy diagnostics
 - Unit tests for deterministic statistics
-- No account credentials stored by Mayra
+- Mayra does not read or separately store account credentials; the embedded website may retain its own sign-in cookies/session in Android WebView
 - No auto-betting, wager placement, hidden API access or DOM scraping
 
 ## Important statistical boundary
