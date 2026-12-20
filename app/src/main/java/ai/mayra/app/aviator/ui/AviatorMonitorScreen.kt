@@ -217,7 +217,7 @@ private fun AnalysisPanel(
                         singleLine = true,
                         label = { Text("Multiplier") }
                     )
-                    Button(onClick = onAdd, enabled = input.trim().removeSuffix("x").toDoubleOrNull()?.let { it >= 1.0 } == true) {
+                    Button(onClick = onAdd, enabled = input.trim().removeSuffix("x").toDoubleOrNull()?.let { it.isFinite() && it >= 1.0 && it <= 1_000_000.0 } == true) {
                         Text("Add")
                     }
                 }
