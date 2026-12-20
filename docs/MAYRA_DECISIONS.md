@@ -307,3 +307,16 @@ Mayra AI Aviator Smart Monitor exists solely for the owner's personal use. App-s
 Execution is task-gated: define acceptance criteria, inspect, plan, implement one coherent change, test, review, update the implementation log/roadmap/snapshot/START_HERE and record exact evidence before moving to the next task.
 
 The repository was observed as public on the decision date. App non-publication does not make source private; the owner must change repository visibility to Private in GitHub settings if source confidentiality is required. No visibility change is implied by this ADR.
+
+
+---
+
+## ADR-AVIATOR-001 — Separate Mayra AV identity and strict project isolation
+
+**Status:** Accepted by owner — 2026-12-20
+
+The personal Aviator monitor is named **Mayra AV**. Its Android application ID remains `ai.mayra.aviator`; only the user-visible app label and in-app heading change. Active work is restricted to `rebuild/aviator-smart-monitor` and Draft PR #17. The legacy Mayra AI/Jarvis project, its `main` branch, workflows and app are out of scope and must not be modified.
+
+**Reason:** Owner explicitly wants Mayra AV Aviator developed independently without changes to the older Mayra AI project.
+
+**Validation:** Manifest and Aviator screen label updated. Build/device verification pending.
