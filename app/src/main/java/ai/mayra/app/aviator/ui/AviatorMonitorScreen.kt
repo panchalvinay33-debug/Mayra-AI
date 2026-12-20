@@ -235,6 +235,8 @@ private fun BrowserPanel(
                     }
                     webViewClient = object : WebViewClient() {
                         override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean {
+                            // Keep third-party game frames/resources working, but restrict top-level navigation.
+                            if (!request.isForMainFrame) return false
                             val target = request.url.toString()
                             val allowed = StarkBetUrlPolicy.isAllowed(target)
                             if (!allowed) onMessage("Navigation blocked: destination is outside the approved HTTPS StarkBet host.")
