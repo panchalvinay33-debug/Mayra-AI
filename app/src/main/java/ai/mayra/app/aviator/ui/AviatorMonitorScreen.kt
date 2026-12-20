@@ -48,6 +48,7 @@ import ai.mayra.app.aviator.data.RoundHistoryStore
 import ai.mayra.app.aviator.data.RoundRecordPolicy
 import ai.mayra.app.aviator.data.RoundDiagnosticsAnalyzer
 import ai.mayra.app.aviator.data.SeedCommitmentVerifier
+import ai.mayra.app.aviator.data.StarkBetUrlPolicy
 import ai.mayra.app.aviator.data.RoundRecord
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -163,13 +164,6 @@ private fun BrowserPanel(
         canGoForward = view?.canGoForward() == true
     }
 
-    fun isAllowedStarkBetUrl(rawUrl: String): Boolean {
-        val uri = runCatching { android.net.Uri.parse(rawUrl) }.getOrNull() ?: return false
-        val host = uri.host?.lowercase(Locale.ROOT) ?: return false
-        return uri.scheme.equals("https", ignoreCase = true) &&
-            (host == "starkbetwebsite.com" || host.endsWith(".starkbetwebsite.com")) &&
-            uri.userInfo == null
-    }
 
     BackHandler(enabled = canGoBack) {
         webView?.goBack()
@@ -187,7 +181,7 @@ private fun BrowserPanel(
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Button(onClick = {
                 val normalized = url.trim()
-                if (isAllowedStarkBetUrl(normalized)) {
+                if (StarkBetUrlPolicy.isAllowed(normalized)) {
                     webView?.loadUrl(normalized)
                     onMessage("Loading requested page…")
                 } else {
@@ -242,7 +236,7 @@ private fun BrowserPanel(
                     webViewClient = object : WebViewClient() {
                         override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean {
                             val target = request.url.toString()
-                            val allowed = isAllowedStarkBetUrl(target)
+                            val allowed = StarkBetUrlPolicy.isAllowed(target)
                             if (!allowed) onMessage("Navigation blocked: destination is outside the approved HTTPS StarkBet host.")
                             return !allowed
                         }
