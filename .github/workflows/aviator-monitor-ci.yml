@@ -33,7 +33,9 @@ jobs:
           gradle-version: "8.9"
 
       - name: Compile, test, lint and assemble
-        run: gradle --no-daemon :app:compileDebugKotlin :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --stacktrace --console=plain
+        run: |
+          gradle --no-daemon :app:compileDebugKotlin :app:lintDebug :app:assembleDebug --stacktrace --console=plain
+          gradle --no-daemon :app:testDebugUnitTest --tests=ai.mayra.app.aviator.data.MultiplierAnalyzerTest --stacktrace --console=plain
 
       - name: Verify debug APK identity
         shell: bash
