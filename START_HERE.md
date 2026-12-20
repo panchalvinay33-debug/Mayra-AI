@@ -62,17 +62,18 @@ A failed check must be diagnosed before unrelated feature work. Pending is not p
 
 ## 6. Smart browser / real-data research
 
-Read `docs/SMART_BROWSER_AND_REAL_DATA_RESEARCH.md`. The current WebView is a basic shell and hardcodes `https://starkbetwebsite.com/`, which has not been verified as the owner's actual StarkBet domain. Confirm the exact public URL before changing the allowlist or login flow. Data-source order is documented/permissioned feed → permitted visible UI → reviewed OCR → manual fallback. Do not inspect private endpoints or promise future-round prediction.
+Read `docs/SMART_BROWSER_AND_REAL_DATA_RESEARCH.md`. The current WebView is a basic shell and starts at `https://starkbetwebsite.com/`. The owner has confirmed this base URL opens normally in Chrome. The full redirect chain remains unverified; do not expand the host allowlist or add data capture until redirects and permissions are reviewed. Data-source order is documented/permissioned feed → permitted visible UI → reviewed OCR → manual fallback. Do not inspect private endpoints or promise future-round prediction.
 
 ## 7. Immediate next action
 
-1. Re-check current PR #17 head and all relevant workflows.
-2. Resolve any failing or still-pending build/test/governance checks on that exact head.
-3. Confirm an APK artifact exists before referring to one.
-4. Review manifest permissions and WebView/session behavior.
-5. Install and test on the owner's Android device only after the automated gate passes.
-6. Investigate round-history capture only through documented/public or explicitly permissioned interfaces.
-7. Evaluate any statistical claim only with reproducible out-of-sample testing; do not promise prediction.
+1. Record owner URL confirmation; preserve the exact-host restriction until redirects are reviewed.
+2. Re-check current PR #17 head and all relevant workflows.
+3. Resolve any failing or still-pending build/test/governance checks on that exact head.
+4. Confirm an APK artifact exists before referring to one.
+5. Review manifest permissions and WebView/session behavior.
+6. Install and test on the owner's Android device only after the automated gate passes.
+7. Investigate round-history capture only through documented/public or explicitly permissioned interfaces.
+8. Evaluate any statistical claim only with reproducible out-of-sample testing; do not promise prediction.
 
 ## 8. Privacy warning — repository visibility
 
