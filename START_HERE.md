@@ -44,9 +44,9 @@ Not yet claimed: automatic round capture, reliable next-round prediction, succes
 
 ## 4. Current verification status
 
-Mayra AV browser hardening and URL-policy tests have been committed. The latest branch head must be checked for its own completed Aviator CI run before claiming compile/test/lint success; previous or unrelated main-branch runs do not validate this branch. Physical-device verification is also pending.
+The exact-head CI audit found two concrete failures: Aviator/Android CI failed compiling nullable-value assertions in `RoundRecordPolicyTest.kt`, and Governance rejected this branch's Mayra AV START_HERE title because its validator expected the legacy Mayra AI title. Both have been repaired on the feature branch, but the repair commits still require fresh exact-head CI verification. Main Kotlin compilation, lint and debug APK assembly completed in the failed Aviator job; APK identity verification and artifact upload were skipped after test compilation failed.
 
-At the last recorded checkpoint, workflows for the recorded head were queued/in progress. Re-check GitHub Actions for the **current exact branch head** before reporting status. Do not assume an older green run validates a newer commit. The scheduled CI watcher checks the branch/PR and reports once the relevant checks finish.
+A separate critical isolation gate is open: this branch still replaces the shared `:app` manifest and application ID. `main` itself remains unchanged, but merging this PR as-is would replace legacy app configuration. A separate Mayra AV Gradle module/build path is required before merge consideration. Physical-device verification remains pending.
 
 ## 5. Ordered work method
 
@@ -70,14 +70,13 @@ Read `docs/SMART_BROWSER_AND_REAL_DATA_RESEARCH.md`. The current WebView is a br
 
 ## 7. Immediate next action
 
-1. Record owner URL confirmation; preserve the exact-host restriction until redirects are reviewed.
-2. Re-check current PR #17 head and all relevant workflows.
-3. Resolve any failing or still-pending build/test/governance checks on that exact head.
-4. Confirm an APK artifact exists before referring to one.
-5. Review manifest permissions and WebView/session behavior.
-6. Install and test on the owner's Android device only after the automated gate passes.
-7. Investigate round-history capture only through documented/public or explicitly permissioned interfaces.
-8. Evaluate any statistical claim only with reproducible out-of-sample testing; do not promise prediction.
+1. Re-check the current branch head after the two CI repair commits and run exact-head Aviator, Android and Governance checks.
+2. Inspect Gradle module/source-set structure and prepare a dedicated `:mayra-av` module plan without editing legacy app source or workflows.
+3. Restore the feature branch's shared `:app` manifest and application ID to the legacy values, then prove `:app` builds with its original launcher/components while `:mayra-av` builds as `ai.mayra.aviator` with only Mayra AV permissions/components.
+4. Update all affected project records and review the complete diff before any further feature work.
+5. Confirm an APK artifact exists before referring to one; install/test on the owner's Android device only after automated and isolation gates pass.
+6. Keep the StarkBet exact-host restriction until redirects are reviewed; investigate round-history capture only through documented/public or explicitly permissioned interfaces.
+7. Evaluate statistical claims only with reproducible out-of-sample testing; do not promise prediction.
 
 ## 8. Privacy warning — repository visibility
 
