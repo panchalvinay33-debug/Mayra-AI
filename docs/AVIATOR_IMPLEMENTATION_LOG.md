@@ -89,3 +89,6 @@
 - Validation status: source changes committed, but exact final-head CI/compile/lint and physical-device browser verification are still pending. Do not mark this batch as passed until those checks complete.
 
 - Updated the dedicated Aviator CI identity assertion to expect the new `Mayra AV` launcher label and renamed its private build artifact to `mayra-av-aviator-debug`; this prevents the previous Mayra AI label assertion from failing the renamed app.
+
+- Extracted StarkBet URL validation into pure-JVM `StarkBetUrlPolicy`, enforcing HTTPS, the owner-confirmed host/subdomain boundary, no embedded user-info and only default/443 ports. Added unit tests for accepted URLs, lookalike domains, insecure schemes, credential injection and unexpected ports; added the new test class to Aviator CI.
+- The browser now uses the same tested URL policy for manually entered navigation and WebView top-level redirects.
