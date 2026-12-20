@@ -40,6 +40,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import ai.mayra.app.aviator.data.MultiplierAnalyzer
 import ai.mayra.app.aviator.data.RoundHistoryStore
 import ai.mayra.app.aviator.data.RoundDiagnosticsAnalyzer
+import ai.mayra.app.aviator.data.SeedCommitmentVerifier
 import ai.mayra.app.aviator.data.RoundRecord
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -56,6 +57,10 @@ fun AviatorMonitorScreen() {
     var multiplierInput by remember { mutableStateOf("") }
     var browserUrl by remember { mutableStateOf(START_URL) }
     var browserMessage by remember { mutableStateOf("StarkBet browser is ready.") }
+    var commitmentInput by remember { mutableStateOf("") }
+    var revealedSeedInput by remember { mutableStateOf("") }
+    var fairnessMessage by remember { mutableStateOf("Enter the pre-round SHA-256 commitment and the revealed server seed after the round.") }
+    var calculatedHash by remember { mutableStateOf("") }
     val stats = remember(records.toList()) { MultiplierAnalyzer.analyze(records) }
     val diagnostics = remember(records.toList()) { RoundDiagnosticsAnalyzer.analyze(records) }
 
@@ -77,6 +82,7 @@ fun AviatorMonitorScreen() {
             TabRow(selectedTabIndex = selectedTab) {
                 Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Browser") })
                 Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("Analysis") })
+                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("Fairness") })
             }
             Spacer(Modifier.height(10.dp))
             if (selectedTab == 0) {
@@ -86,7 +92,7 @@ fun AviatorMonitorScreen() {
                     onMessage = { browserMessage = it },
                     message = browserMessage
                 )
-            } else {
+            } else if (selectedTab == 1) {
                 AnalysisPanel(
                     input = multiplierInput,
                     onInputChange = { multiplierInput = it },
@@ -105,6 +111,24 @@ fun AviatorMonitorScreen() {
                     onClear = {
                         records.clear()
                         store.save(emptyList())
+                    }
+                )
+            } else {
+                FairnessPanel(
+                    commitment = commitmentInput,
+                    onCommitmentChange = { commitmentInput = it },
+                    revealedSeed = revealedSeedInput,
+                    onRevealedSeedChange = { revealedSeedInput = it },
+                    message = fairnessMessage,
+                    calculatedHash = calculatedHash,
+                    onVerify = {
+                        val result = SeedCommitmentVerifier.verify(revealedSeedInput, commitmentInput)
+                        calculatedHash = result.calculatedSha256
+                        fairnessMessage = if (result.matches) {
+                            "MATCH: revealed seed matches the saved pre-round commitment."
+                        } else {
+                            "NO MATCH: check the copied values, spaces and round reference."
+                        }
                     }
                 )
             }
@@ -272,6 +296,56 @@ private fun AnalysisPanel(
         }
         Text(
             "Important: these are descriptive statistics from results you entered. They do not predict the next round or improve the odds in a random game.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error
+        )
+    }
+}
+
+@Composable
+private fun FairnessPanel(
+    commitment: String,
+    onCommitmentChange: (String) -> Unit,
+    revealedSeed: String,
+    onRevealedSeedChange: (String) -> Unit,
+    message: String,
+    calculatedHash: String,
+    onVerify: () -> Unit
+) {
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Text("Provably Fair · server seed check", style = MaterialTheme.typography.titleLarge)
+        Text("Before a round, copy the Next Server Seed SHA-256 commitment from the game settings. After that round finishes, copy its revealed server seed from the fairness details.")
+        OutlinedTextField(
+            value = commitment,
+            onValueChange = onCommitmentChange,
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("Pre-round SHA-256 commitment") },
+            minLines = 2
+        )
+        OutlinedTextField(
+            value = revealedSeed,
+            onValueChange = onRevealedSeedChange,
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("Revealed server seed") },
+            minLines = 2
+        )
+        Button(onClick = onVerify, enabled = commitment.isNotBlank() && revealedSeed.isNotBlank()) {
+            Text("Verify commitment")
+        }
+        Text(
+            message,
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (message.startsWith("MATCH")) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
+        )
+        if (calculatedHash.isNotBlank()) {
+            Text("Calculated SHA-256", style = MaterialTheme.typography.titleSmall)
+            Text(calculatedHash, style = MaterialTheme.typography.bodySmall)
+        }
+        Text(
+            "A MATCH checks that the revealed server seed corresponds to the hash saved before that round. It does not reveal or predict the next multiplier, and it does not independently reproduce the game result.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error
         )
