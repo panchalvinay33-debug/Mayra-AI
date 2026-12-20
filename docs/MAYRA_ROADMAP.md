@@ -154,8 +154,8 @@ Complete each row's acceptance gate before starting the next row. A failure retu
 | Order | Task | Status | Gate |
 |---|---|---|---|
 | B1 | Confirm exact owner-used StarkBet URL and redirects | PARTIAL — OWNER URL CONFIRMED; REDIRECT AUDIT PENDING | Owner confirmed `https://starkbetwebsite.com/` opens in Chrome; downstream redirects still need review |
-| B2 | Harden browser navigation, progress, errors, lifecycle and session controls | PENDING | Unit/instrumentation checks and manual device verification |
-| B3 | Check provider/operator documented or permissioned data source | RESEARCH IN PROGRESS | Written/documented authorization and schema |
+| B2 | Harden browser navigation, progress, errors, lifecycle and session controls | CODE COMMITTED — CI/DEVICE GATE PENDING | Unit/instrumentation checks and manual device verification |
+| B3 | Check provider/operator documented or permissioned data source | NOT STARTED AFTER B2 DEVICE GATE | Written/documented authorization and schema |
 | B4 | Evaluate visible UI capture feasibility | BLOCKED ON B1–B3 | Site terms allow it; capture only visible completed-round fields |
 | B5 | OCR fallback feasibility | NOT STARTED | User-visible review, confidence and privacy tests |
 | B6 | Trusted round-data pipeline and fairness audit | BLOCKED ON B3/B4 | Data matches source history; gaps/duplicates/uncertainty handled |
