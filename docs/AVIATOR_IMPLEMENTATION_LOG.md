@@ -58,3 +58,13 @@
 - Required one-task-at-a-time completion: inspect → plan → implement → test → review diff → update records → record evidence → next task.
 - Repository visibility was observed as public; no visibility change was made. The owner must switch it to Private in GitHub settings if source confidentiality is required.
 - Documentation commit SHAs are recorded in GitHub history; exact latest head and CI must be re-checked after this documentation batch.
+
+
+## Batch 6 — Smart browser and real-data feasibility research (2026-12-20)
+- Inspected the current `AviatorMonitorScreen.kt`: browser is currently a basic WebView with URL field, Go/Reload, host filter, JS/DOM storage and a generic page-finished status. Address bar is not synchronized to navigations; back/forward, progress, robust error states, tabs and source-aware capture are not implemented.
+- Confirmed the code hardcodes `https://starkbetwebsite.com/`. Public search did not reliably establish this as the owner's actual StarkBet domain. Exact URL confirmation is a blocker before changing host allowlisting or enabling login.
+- Researched Spribe's public fairness description and Aviator flow. Pre-round SHA-256 commitment is not the future multiplier; completed-round fairness UI can expose revealed inputs and hashes. Public material reviewed does not provide a sufficiently authoritative game-specific multiplier mapping for us to claim full independent result reproduction.
+- Added `docs/SMART_BROWSER_AND_REAL_DATA_RESEARCH.md` with browser architecture, data-source priority, privacy boundaries, data-quality model and acceptance gates.
+- Updated product plan with staged browser and real-data architecture.
+- No scraping, private endpoint probing, browser permission expansion, auto-betting or code changes were made in this research batch.
+- Next blocker: owner to confirm the exact public StarkBet URL used personally. Then implement browser hardening in a bounded, tested task.
