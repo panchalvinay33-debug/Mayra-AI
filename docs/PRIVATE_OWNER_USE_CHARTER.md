@@ -1,12 +1,12 @@
-# Mayra AI — Private Owner-Use Charter
+# Mayra AV — Private Owner-Use Charter
 
 **Status:** Owner-approved project direction  
 **Effective date:** 2026-12-20  
-**Applies to:** `rebuild/aviator-smart-monitor` and Draft PR #17
+**Applies to:** `rebuild/aviator-smart-monitor` and Draft PR #17; this charter applies only to Mayra AV Aviator and does not authorize changes to the legacy Mayra AI/Jarvis project
 
 ## 1. Purpose
 
-Mayra AI Aviator Smart Monitor is being built solely for the owner's personal use on the owner's own device(s). It is a private utility project, not a commercial product, public app, service, or community release.
+Mayra AV Aviator Smart Monitor is being built solely for the owner's personal use on the owner's own device(s). It is a private utility project, not a commercial product, public app, service, or community release.
 
 ## 2. Explicit non-goals
 
