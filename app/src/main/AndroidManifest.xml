@@ -6,7 +6,7 @@
         android:name=".AviatorApplication"
         android:allowBackup="false"
         android:usesCleartextTraffic="false"
-        android:label="Mayra AI"
+        android:label="Mayra AV"
         android:theme="@style/Theme.MayraAI">
         <activity
             android:name=".AviatorMonitorActivity"
