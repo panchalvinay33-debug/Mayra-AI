@@ -44,9 +44,7 @@ Not yet claimed: automatic round capture, reliable next-round prediction, succes
 
 ## 4. Current verification status
 
-The latest exact-head audit (parent `c3fb04732dfe9aee2d559a7636bd1802c04d204d`) shows Aviator compilation, unit tests, lint and APK assembly completed; the APK audit failed because the shared app's debug manifest set the label to `Mayra Library Test` and the APK inherited unrelated permissions. Android and J1–J4 audits also detected the Aviator launcher leaking into legacy variants. Governance and Owner Alpha Preflight passed. This checkpoint moves Aviator into a dedicated `:mayra-av` module and restores the legacy `:app` Gradle file and manifest from `main`; new exact-head CI must validate the migration.
-
-A separate critical isolation gate is open: this branch still replaces the shared `:app` manifest and application ID. `main` itself remains unchanged, but merging this PR as-is would replace legacy app configuration. A separate Mayra AV Gradle module/build path is required before merge consideration. Physical-device verification remains pending.
+Architecture migration is now committed in dedicated `:mayra-av`; `:app` Gradle configuration and main manifest match the protected `main` blobs. Exact-head parent `d11d3ac2922f88a8cdf3235b102c0a30f54797fc`: Android CI, Governance and J1–J4 passed. Aviator compilation, five unit-test classes, lint, package identity, label and launcher checks passed; its permission audit failed only because the checker allowed one uses-permission while AndroidX contributes its app-scoped `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` alongside INTERNET. The audit is being corrected to allow exactly those two and verify the custom declaration has signature protection. The migration is not complete until the new exact-head run passes. Physical-device verification remains pending.
 
 ## 5. Ordered work method
 
@@ -70,13 +68,11 @@ Read `docs/SMART_BROWSER_AND_REAL_DATA_RESEARCH.md`. The current WebView is a br
 
 ## 7. Immediate next action
 
-1. Re-check the current branch head after the two CI repair commits and run exact-head Aviator, Android and Governance checks.
-2. Inspect Gradle module/source-set structure and prepare a dedicated `:mayra-av` module plan without editing legacy app source or workflows.
-3. Restore the feature branch's shared `:app` manifest and application ID to the legacy values, then prove `:app` builds with its original launcher/components while `:mayra-av` builds as `ai.mayra.aviator` with only Mayra AV permissions/components.
-4. Update all affected project records and review the complete diff before any further feature work.
-5. Confirm an APK artifact exists before referring to one; install/test on the owner's Android device only after automated and isolation gates pass.
-6. Keep the StarkBet exact-host restriction until redirects are reviewed; investigate round-history capture only through documented/public or explicitly permissioned interfaces.
-7. Evaluate statistical claims only with reproducible out-of-sample testing; do not promise prediction.
+1. Inspect the new exact-head Aviator permission-audit CI and confirm the exact allowed permission set plus signature protection.
+2. Confirm the dedicated Mayra AV debug APK artifact exists and is tied to the same exact source SHA.
+3. Only after automated isolation gates pass, perform owner-device installation and browser/local-history acceptance checks.
+4. Keep the StarkBet exact-host restriction until redirects are independently reviewed; investigate capture only through documented/public or explicitly permissioned interfaces.
+5. Evaluate statistics descriptively; do not promise next-round prediction.
 
 ## 8. Privacy warning — repository visibility
 
@@ -101,3 +97,15 @@ Keep PR #17 Draft and unmerged. Keep `main` and the pre-rebuild backup unchanged
 ## Current source checkpoint
 
 Branch head before this documentation sync: `28e31b82cf04b70eb1d4e5e7e3a0a77dfe21ebd2`. The dedicated `:mayra-av` module migration is committed; exact-head CI and owner-device validation remain pending.
+
+
+## Mayra AV permission-audit correction — 2026-12-21
+
+- Exact parent HEAD: `d11d3ac2922f88a8cdf3235b102c0a30f54797fc`; PR #17 was rechecked open/Draft/unmerged immediately before this checkpoint.
+- Exact-head Aviator CI run `50701695182` compiled, passed all five focused unit-test classes, linted and assembled the APK. The identity checks passed: package `ai.mayra.aviator`, label `Mayra AV`, one launcher `ai.mayra.app.AviatorMonitorActivity`.
+- The only failed step was an over-strict permission count. AAPT evidence showed exactly two uses-permissions: INTERNET and `ai.mayra.aviator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. The latter is AndroidX Core's app-scoped permission used to keep non-exported dynamic receivers protected on older Android versions; it must not be removed merely to satisfy a count.
+- Updated the dedicated Mayra AV CI audit to allow exactly those two uses-permissions and additionally inspect the packaged binary manifest, requiring exactly one matching custom permission declaration with Android `signature` protection level (numeric flag `0x2`). Any other uses-permission, duplicate custom declaration or non-signature protection fails closed.
+- This is a Mayra AV workflow-only correction; no application source, legacy `:app`, Android/J1/J2/J3/J4 workflows, protected branch or repository visibility was changed.
+- Acceptance: new exact-head CI must pass compilation, all five unit-test classes, lint, package/label/launcher checks, exact permission-set check and signature-level manifest check; successful APK upload must be confirmed separately. No result from the new run is available at commit time.
+- Owner-device install/testing remains unperformed. Repository visibility remains Public; owner may change it to Private in GitHub settings if source confidentiality is required.
+- Next single task: inspect the new exact-head Aviator CI logs and artifact; do not start unrelated feature work until this gate is green.

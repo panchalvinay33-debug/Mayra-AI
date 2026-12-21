@@ -48,12 +48,43 @@ jobs:
           test -n "$AAPT"
           "$AAPT" dump badging "$APK" | tee build/aviator-apk-badging.txt
           "$AAPT" dump permissions "$APK" | tee build/aviator-apk-permissions.txt
+          "$AAPT" dump xmltree "$APK" AndroidManifest.xml > build/aviator-apk-manifest-tree.txt
           grep -Fq "package: name='ai.mayra.aviator'" build/aviator-apk-badging.txt
           grep -Fq "application-label:'Mayra AV'" build/aviator-apk-badging.txt
           test "$(grep -c '^launchable-activity:' build/aviator-apk-badging.txt)" -eq 1
           grep -Fq "launchable-activity: name='ai.mayra.app.AviatorMonitorActivity'" build/aviator-apk-badging.txt
-          test "$(grep -c '^uses-permission:' build/aviator-apk-permissions.txt)" -eq 1
-          grep -Fq "android.permission.INTERNET" build/aviator-apk-permissions.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          permissions = Path("build/aviator-apk-permissions.txt").read_text().splitlines()
+          uses = [re.search(r"name='([^']+)'", line).group(1)
+                  for line in permissions if line.startswith("uses-permission:")]
+          expected = {
+              "android.permission.INTERNET",
+              "ai.mayra.aviator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+          }
+          if len(uses) != 2 or set(uses) != expected:
+              raise SystemExit(f"Unexpected Mayra AV uses-permissions: {uses!r}")
+
+          lines = Path("build/aviator-apk-manifest-tree.txt").read_text().splitlines()
+          permission_blocks = []
+          for index, line in enumerate(lines):
+              if re.match(r"^\s*E: permission(?:\s|$)", line):
+                  indent = len(line) - len(line.lstrip())
+                  block = [line]
+                  for child in lines[index + 1:]:
+                      if child.strip().startswith("E:") and len(child) - len(child.lstrip()) <= indent:
+                          break
+                      block.append(child)
+                  permission_blocks.append("\n".join(block))
+
+          custom = [block for block in permission_blocks
+                    if "ai.mayra.aviator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" in block]
+          if len(custom) != 1 or not re.search(r"android:protectionLevel[^\n]*0x2\b", custom[0]):
+              raise SystemExit("AndroidX receiver permission must be declared exactly once with signature protectionLevel (0x2).")
+          print("Mayra AV permission audit passed: INTERNET + exact AndroidX signature-only receiver permission.")
+          PY
 
       - name: Upload owner-only CI debug APK
         uses: actions/upload-artifact@v4
