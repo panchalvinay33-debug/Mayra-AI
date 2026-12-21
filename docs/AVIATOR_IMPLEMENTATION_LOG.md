@@ -105,3 +105,15 @@
 - Isolation audit: the branch still changes the shared `:app` module's main manifest and application ID relative to `main`. The legacy manifest contains Mayra AI launcher, HOME, voice, recognition, notification and boot components; the Mayra AV manifest replaces these with its own launcher and INTERNET permission. Although `main` itself remains unchanged, merging the current PR would replace shared app configuration. This is a merge blocker, not a verified isolated build.
 - No merge, release, distribution, or changes to `main` were made. Next: validate the two repairs, then design a separate Mayra AV Gradle module/build path that leaves the legacy `:app` module's source, manifest, application ID and workflows intact.
 - Exact-head evidence: Aviator CI `50660097121` FAILURE; Android CI `50660097129` FAILURE; Governance `50660097079` FAILURE; Owner Alpha Preflight `50660097021` SUCCESS. No verified APK artifact or device test is claimed.
+
+
+## Architecture isolation checkpoint — 2026-12-21
+
+- Parent source audited: `c3fb04732dfe9aee2d559a7636bd1802c04d204d`; PR #17 was open, Draft and unmerged before this checkpoint.
+- Added independent Gradle application module `:mayra-av` with application ID `ai.mayra.aviator`, Mayra AV label, its own manifest/theme/resources, Aviator-only Kotlin sources and five focused unit-test classes.
+- Restored `app/build.gradle.kts` and `app/src/main/AndroidManifest.xml` byte-for-byte to the protected `main` baseline blobs. Existing `:app` source and legacy workflows were not edited.
+- Included `:mayra-av` in `settings.gradle.kts`; updated only `.github/workflows/aviator-monitor-ci.yml` to build/test/audit/upload the dedicated module. Existing Android/J1/J2/J3/J4 workflows were not edited.
+- Dedicated APK audit requires package `ai.mayra.aviator`, label `Mayra AV`, exactly one launcher (`ai.mayra.app.AviatorMonitorActivity`), INTERNET permission and no additional declared permissions.
+- Validation requires new exact-head CI. No local Gradle runtime, owner device or APK inspection is available through this connector session; CI/device acceptance is not yet complete.
+- Risk: Kotlin package names intentionally remain `ai.mayra.app.*` while application ID is `ai.mayra.aviator`; manifest components are fully qualified. CI must prove this contract.
+- Next task: inspect exact-head Aviator, Android and Governance CI; resolve module/manifest failures before further feature work.

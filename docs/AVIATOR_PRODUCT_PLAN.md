@@ -71,3 +71,8 @@ Real-data discovery priority:
 Each observation must retain source, room/round ID where available, multiplier, timestamp, capture method, confidence and verification state. Deduplicate by stable round ID, detect gaps and preserve ambiguous values as unverified. Local-only storage remains default. No credentials, OTPs, cookies/tokens, payment details, private endpoints, anti-bot bypass, auto-betting or telemetry.
 
 See `docs/SMART_BROWSER_AND_REAL_DATA_RESEARCH.md` for detailed stages and acceptance gates. Current blocker: the code hardcodes `https://starkbetwebsite.com/`; owner must confirm the exact public URL they use before the allowlist or login flow is changed.
+
+
+## Android module isolation
+
+Mayra AV is built in an independent `:mayra-av` application module. The legacy `:app` module retains the original `main` application ID, manifest, launcher, permissions, variants and workflow configuration. Mayra AV uses application ID `ai.mayra.aviator`; its source packages remain `ai.mayra.app.*` for continuity, with fully qualified manifest component names. Only the dedicated Aviator workflow builds and audits `:mayra-av`. No legacy workflow is changed.

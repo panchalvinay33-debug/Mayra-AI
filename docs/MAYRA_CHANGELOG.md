@@ -191,3 +191,11 @@ Verified milestone: Android CI #1753; superseded by 0.2.1.
 - Diagnosed Governance failure to a hard-coded legacy Mayra AI START_HERE title; updated the validator to support the Mayra AV branch handover without removing the legacy validation path.
 - Audited the branch diff against `main` and identified a merge-blocking isolation risk: shared `:app` manifest/application ID are replaced on the feature branch. A dedicated Mayra AV module is required before merge.
 - All repairs are on `rebuild/aviator-smart-monitor`; new CI evidence is pending. No legacy `main` change, merge, APK distribution or device pass is claimed.
+
+
+## 2026-12-21 — Mayra AV Gradle isolation checkpoint
+
+- Added dedicated `:mayra-av` application module and moved Aviator-only sources/tests out of shared `:app`.
+- Restored `:app` Gradle configuration and main manifest from exact `main` baseline blobs.
+- Added dedicated module manifest/theme and updated only Aviator Monitor CI to build and audit the isolated APK.
+- CI, artifact and owner-device acceptance remain pending; no install-ready APK is claimed.

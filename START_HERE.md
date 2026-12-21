@@ -44,7 +44,7 @@ Not yet claimed: automatic round capture, reliable next-round prediction, succes
 
 ## 4. Current verification status
 
-The exact-head CI audit found two concrete failures: Aviator/Android CI failed compiling nullable-value assertions in `RoundRecordPolicyTest.kt`, and Governance rejected this branch's Mayra AV START_HERE title because its validator expected the legacy Mayra AI title. Both have been repaired on the feature branch, but the repair commits still require fresh exact-head CI verification. Main Kotlin compilation, lint and debug APK assembly completed in the failed Aviator job; APK identity verification and artifact upload were skipped after test compilation failed.
+The latest exact-head audit (parent `c3fb04732dfe9aee2d559a7636bd1802c04d204d`) shows Aviator compilation, unit tests, lint and APK assembly completed; the APK audit failed because the shared app's debug manifest set the label to `Mayra Library Test` and the APK inherited unrelated permissions. Android and J1–J4 audits also detected the Aviator launcher leaking into legacy variants. Governance and Owner Alpha Preflight passed. This checkpoint moves Aviator into a dedicated `:mayra-av` module and restores the legacy `:app` Gradle file and manifest from `main`; new exact-head CI must validate the migration.
 
 A separate critical isolation gate is open: this branch still replaces the shared `:app` manifest and application ID. `main` itself remains unchanged, but merging this PR as-is would replace legacy app configuration. A separate Mayra AV Gradle module/build path is required before merge consideration. Physical-device verification remains pending.
 
@@ -85,3 +85,15 @@ GitHub reported this repository as **public** on 2026-12-20. Not publishing the 
 ## 9. Branch protection
 
 Keep PR #17 Draft and unmerged. Keep `main` and the pre-rebuild backup unchanged. No public release, app-store submission, distribution or external sharing is authorized.
+
+
+## Architecture isolation checkpoint — 2026-12-21
+
+- Parent source audited: `c3fb04732dfe9aee2d559a7636bd1802c04d204d`; PR #17 was open, Draft and unmerged before this checkpoint.
+- Added independent Gradle application module `:mayra-av` with application ID `ai.mayra.aviator`, Mayra AV label, its own manifest/theme/resources, Aviator-only Kotlin sources and five focused unit-test classes.
+- Restored `app/build.gradle.kts` and `app/src/main/AndroidManifest.xml` byte-for-byte to the protected `main` baseline blobs. Existing `:app` source and legacy workflows were not edited.
+- Included `:mayra-av` in `settings.gradle.kts`; updated only `.github/workflows/aviator-monitor-ci.yml` to build/test/audit/upload the dedicated module. Existing Android/J1/J2/J3/J4 workflows were not edited.
+- Dedicated APK audit requires package `ai.mayra.aviator`, label `Mayra AV`, exactly one launcher (`ai.mayra.app.AviatorMonitorActivity`), INTERNET permission and no additional declared permissions.
+- Validation requires new exact-head CI. No local Gradle runtime, owner device or APK inspection is available through this connector session; CI/device acceptance is not yet complete.
+- Risk: Kotlin package names intentionally remain `ai.mayra.app.*` while application ID is `ai.mayra.aviator`; manifest components are fully qualified. CI must prove this contract.
+- Next task: inspect exact-head Aviator, Android and Governance CI; resolve module/manifest failures before further feature work.

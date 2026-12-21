@@ -32,17 +32,17 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Compile, test, lint and assemble
+      - name: Compile, test, lint and assemble Mayra AV
         run: |
-          gradle --no-daemon :app:compileDebugKotlin :app:lintDebug :app:assembleDebug --stacktrace --console=plain
-          gradle --no-daemon :app:testDebugUnitTest --tests=ai.mayra.app.aviator.data.MultiplierAnalyzerTest --tests=ai.mayra.app.aviator.data.RoundDiagnosticsAnalyzerTest --tests=ai.mayra.app.aviator.data.SeedCommitmentVerifierTest --tests=ai.mayra.app.aviator.data.RoundRecordPolicyTest --tests=ai.mayra.app.aviator.data.StarkBetUrlPolicyTest --stacktrace --console=plain
+          gradle --no-daemon :mayra-av:compileDebugKotlin :mayra-av:lintDebug :mayra-av:assembleDebug --stacktrace --console=plain
+          gradle --no-daemon :mayra-av:testDebugUnitTest --tests=ai.mayra.app.aviator.data.MultiplierAnalyzerTest --tests=ai.mayra.app.aviator.data.RoundDiagnosticsAnalyzerTest --tests=ai.mayra.app.aviator.data.SeedCommitmentVerifierTest --tests=ai.mayra.app.aviator.data.RoundRecordPolicyTest --tests=ai.mayra.app.aviator.data.StarkBetUrlPolicyTest --stacktrace --console=plain
 
-      - name: Verify debug APK identity
+      - name: Verify isolated Mayra AV APK identity and permissions
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p build
-          APK="$(find app/build/outputs/apk/debug -name '*.apk' -type f | head -n 1)"
+          APK="$(find mayra-av/build/outputs/apk/debug -name '*.apk' -type f | head -n 1)"
           AAPT="$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1)"
           test -n "$APK"
           test -n "$AAPT"
@@ -50,16 +50,15 @@ jobs:
           "$AAPT" dump permissions "$APK" | tee build/aviator-apk-permissions.txt
           grep -Fq "package: name='ai.mayra.aviator'" build/aviator-apk-badging.txt
           grep -Fq "application-label:'Mayra AV'" build/aviator-apk-badging.txt
+          test "$(grep -c '^launchable-activity:' build/aviator-apk-badging.txt)" -eq 1
+          grep -Fq "launchable-activity: name='ai.mayra.app.AviatorMonitorActivity'" build/aviator-apk-badging.txt
+          test "$(grep -c '^uses-permission:' build/aviator-apk-permissions.txt)" -eq 1
           grep -Fq "android.permission.INTERNET" build/aviator-apk-permissions.txt
-          if grep -Eq "android.permission.(RECORD_AUDIO|READ_CONTACTS|READ_CALENDAR|CALL_PHONE|SEND_SMS)" build/aviator-apk-permissions.txt; then
-            echo "Unexpected sensitive permission in Aviator monitor APK" >&2
-            exit 1
-          fi
 
-      - name: Upload debug APK
+      - name: Upload owner-only CI debug APK
         uses: actions/upload-artifact@v4
         with:
           name: mayra-av-aviator-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: mayra-av/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

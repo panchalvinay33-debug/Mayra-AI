@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "MayraAI"
-include(":app")
+include(":app", ":mayra-av")

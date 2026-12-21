@@ -212,3 +212,15 @@ This addendum records the separate Aviator-only project. It does not replace or 
 - Fixed nullable parser assertions in `RoundRecordPolicyTest.kt` and made governance validation recognize the Mayra AV handover. Both repairs require new exact-head CI verification.
 - Critical unresolved risk: Mayra AV currently replaces the shared `:app` main manifest and changes `:app` applicationId. This does not mutate `main`, but a PR merge would replace legacy app configuration. Separate-module isolation is mandatory before merge.
 - APK identity verification/artifact upload and physical-device testing remain unverified. No merge or distribution is authorized.
+
+
+## Architecture isolation checkpoint — 2026-12-21
+
+- Parent source audited: `c3fb04732dfe9aee2d559a7636bd1802c04d204d`; PR #17 was open, Draft and unmerged before this checkpoint.
+- Added independent Gradle application module `:mayra-av` with application ID `ai.mayra.aviator`, Mayra AV label, its own manifest/theme/resources, Aviator-only Kotlin sources and five focused unit-test classes.
+- Restored `app/build.gradle.kts` and `app/src/main/AndroidManifest.xml` byte-for-byte to the protected `main` baseline blobs. Existing `:app` source and legacy workflows were not edited.
+- Included `:mayra-av` in `settings.gradle.kts`; updated only `.github/workflows/aviator-monitor-ci.yml` to build/test/audit/upload the dedicated module. Existing Android/J1/J2/J3/J4 workflows were not edited.
+- Dedicated APK audit requires package `ai.mayra.aviator`, label `Mayra AV`, exactly one launcher (`ai.mayra.app.AviatorMonitorActivity`), INTERNET permission and no additional declared permissions.
+- Validation requires new exact-head CI. No local Gradle runtime, owner device or APK inspection is available through this connector session; CI/device acceptance is not yet complete.
+- Risk: Kotlin package names intentionally remain `ai.mayra.app.*` while application ID is `ai.mayra.aviator`; manifest components are fully qualified. CI must prove this contract.
+- Next task: inspect exact-head Aviator, Android and Governance CI; resolve module/manifest failures before further feature work.

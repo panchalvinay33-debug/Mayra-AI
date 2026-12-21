@@ -192,3 +192,16 @@ The active personal-use lane is Mayra AV only. The current branch head at audit 
 | Owner-device validation | NOT STARTED | Only after exact-head CI and isolation gates pass. |
 
 **Isolation rule:** Do not merge PR #17 in its current architecture. `main` remains at `ce3b25630601c40575a76137d6285110d2512c74` and was not modified by this work. A separate module/build path is required; no legacy app feature work is authorized.
+
+
+## Mayra AV architecture isolation — 2026-12-21
+
+| Task | Status | Evidence / gate |
+|---|---|---|
+| Separate `:mayra-av` application module | Implemented in branch checkpoint; CI pending | Independent application ID, manifest, theme, sources and tests |
+| Restore legacy `:app` build identity + manifest | Implemented from exact `main` blobs | Gradle blob `41f2197390a8fefd412648fed07a4b8bbf93d54e`; manifest blob `7bcd4db7a53efab0847160484564ea3775f5f493` |
+| Dedicated Aviator CI tasks and APK audit | Implemented; CI pending | Builds/tests `:mayra-av`; verifies package, label, one launcher and minimal permissions |
+| Legacy Android workflows | Unchanged | No edits to Android/J1/J2/J3/J4 workflow files |
+| Owner-device install | Not started | Requires green isolation CI and owner device access |
+
+Next: review exact-head workflow runs and artifacts; fix only Mayra AV module failures. Do not merge PR #17.
