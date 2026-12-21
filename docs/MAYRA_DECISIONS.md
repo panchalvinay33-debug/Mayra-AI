@@ -329,3 +329,5 @@ The personal Aviator monitor is named **Mayra AV**. Its Android application ID r
 **Status:** Implemented in Draft branch; automated validation pending (2026-12-21)
 
 Mayra AV now owns a dedicated `:mayra-av` Android application module with application ID `ai.mayra.aviator`, its own manifest, theme/resources, source files and focused unit tests. The existing `:app` module's Gradle build file and main manifest are restored byte-for-byte from the protected `main` baseline; its source and all legacy workflows remain unchanged. Kotlin package `ai.mayra.app.*` is retained to avoid unnecessary package refactoring, while the new module manifest uses fully qualified component names. Only the dedicated Aviator workflow targets `:mayra-av`. This architecture is not accepted as complete until exact-head CI proves both legacy and Aviator package/launcher/permission isolation.
+
+- Implementation source commit: `28e31b82cf04b70eb1d4e5e7e3a0a77dfe21ebd2` (module migration and legacy theme/resource preservation). This documentation synchronization follows that source checkpoint; exact-head CI is required on the resulting branch head.

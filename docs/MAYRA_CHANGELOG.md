@@ -199,3 +199,5 @@ Verified milestone: Android CI #1753; superseded by 0.2.1.
 - Restored `:app` Gradle configuration and main manifest from exact `main` baseline blobs.
 - Added dedicated module manifest/theme and updated only Aviator Monitor CI to build and audit the isolated APK.
 - CI, artifact and owner-device acceptance remain pending; no install-ready APK is claimed.
+
+- Implementation source commit: `28e31b82cf04b70eb1d4e5e7e3a0a77dfe21ebd2` (module migration and legacy theme/resource preservation). This documentation synchronization follows that source checkpoint; exact-head CI is required on the resulting branch head.

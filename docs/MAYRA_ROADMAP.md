@@ -205,3 +205,5 @@ The active personal-use lane is Mayra AV only. The current branch head at audit 
 | Owner-device install | Not started | Requires green isolation CI and owner device access |
 
 Next: review exact-head workflow runs and artifacts; fix only Mayra AV module failures. Do not merge PR #17.
+
+- Implementation source commit: `28e31b82cf04b70eb1d4e5e7e3a0a77dfe21ebd2` (module migration and legacy theme/resource preservation). This documentation synchronization follows that source checkpoint; exact-head CI is required on the resulting branch head.
