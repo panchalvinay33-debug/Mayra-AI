@@ -86,10 +86,5 @@ jobs:
           print("Mayra AV permission audit passed: INTERNET + exact AndroidX signature-only receiver permission.")
           PY
 
-      - name: Upload owner-only CI debug APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: mayra-av-aviator-debug
-          path: mayra-av/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 7
+      # Deliberately do not upload APKs: the repository is currently public.
+      # Build and manifest audits still run; the runner's temporary workspace is discarded.
