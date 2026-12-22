@@ -271,3 +271,15 @@ Next task: owner-side repository privacy change and historical Mayra AV artifact
 - Added `RoundHistoryStoreTest` coverage for save/recreate/load ordering, mixed valid and invalid JSON entries, malformed JSON fail-safe behavior, validation, newest-first retention and the maximum record count. Registered the sixth focused test class in the dedicated Aviator workflow.
 - Acceptance remains pending until the exact-head Aviator workflow completes compile, all six focused tests, lint, APK assembly and manifest identity/permission audit. This is source-level JVM coverage, not proof of physical-device process-death/disk durability; owner-device restart testing remains required.
 - Scope: only the active Mayra AV module, its dedicated CI test selection and the Mayra AV documentation were changed. No legacy app/workflow, protected branch, backup branch, PR state or repository settings were changed.
+
+## 2026-12-22 — Round-history test compile fix
+
+- Exact parent source: `490d0a3df6b9af7217d21267a50caa6cce41a299`; exact compiler evidence from Aviator push run `51092400890` and PR run `51092423342` reported two Kotlin errors in `RoundHistoryStoreTest.kt`: missing required `value` argument at lines 29 and 41.
+- Corrected both malformed test-fixture calls to pass the production SharedPreferences key `records_v1` and their JSON value explicitly.
+- Fix commit: `d47482b10631aa34a1ffe7de16a5e548aa1c3fc2`.
+- The corrected source was fetched back from that exact commit and inspected. The test now seeds both valid/mixed JSON and malformed JSON through the same `records_v1` key used by `RoundHistoryStore`.
+- Validation status at documentation time: new exact-head Aviator CI runs are not yet present in the workflow-run listing. Therefore the six focused tests, compile, lint, APK assembly and manifest audit remain **pending**, not passed. The two failed parent runs produced no Mayra AV APK artifact.
+- Android CI run `51092423284` did pass on parent SHA `490d0a3...`, but its APKs belong to legacy `:app` variants and are not Mayra AV deliverables.
+- PR #17 remains open, Draft and unmerged; base SHA remains `ce3b25630601c40575a76137d6285110d2512c74`. Work remains limited to `rebuild/aviator-smart-monitor`; no legacy app/workflow was changed.
+- The dedicated Mayra AV workflow intentionally does not upload APKs while the repository remains public. Do not use legacy Android CI artifacts or historical artifacts as the current candidate. Owner-only APK retrieval must be resolved before physical device testing.
+- Next task: obtain green exact-head Aviator compile/test/lint/assemble/manifest evidence, then establish a safe owner-only APK retrieval path. Physical install, WebView redirects/session, restart persistence, offline handling and accessibility remain unverified.
