@@ -35,7 +35,7 @@ jobs:
       - name: Compile, test, lint and assemble Mayra AV
         run: |
           gradle --no-daemon :mayra-av:compileDebugKotlin :mayra-av:lintDebug :mayra-av:assembleDebug --stacktrace --console=plain
-          gradle --no-daemon :mayra-av:testDebugUnitTest --tests=ai.mayra.app.aviator.data.MultiplierAnalyzerTest --tests=ai.mayra.app.aviator.data.RoundDiagnosticsAnalyzerTest --tests=ai.mayra.app.aviator.data.SeedCommitmentVerifierTest --tests=ai.mayra.app.aviator.data.RoundRecordPolicyTest --tests=ai.mayra.app.aviator.data.RoundHistoryStoreTest --tests=ai.mayra.app.aviator.data.StarkBetUrlPolicyTest --stacktrace --console=plain
+          gradle --no-daemon :mayra-av:testDebugUnitTest --tests=ai.mayra.app.aviator.data.MultiplierAnalyzerTest --tests=ai.mayra.app.aviator.data.RoundDiagnosticsAnalyzerTest --tests=ai.mayra.app.aviator.data.SeedCommitmentVerifierTest --tests=ai.mayra.app.aviator.data.RoundRecordPolicyTest --tests=ai.mayra.app.aviator.data.RoundHistoryStoreTest --tests=ai.mayra.app.aviator.data.StarkBetUrlPolicyTest --tests=ai.mayra.app.aviator.data.StarkBetSiteDataPolicyTest --stacktrace --console=plain
 
       - name: Verify isolated Mayra AV APK identity and permissions
         shell: bash
