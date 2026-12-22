@@ -229,3 +229,12 @@ Next task: owner-side repository privacy change and historical Mayra AV artifact
 - Changed code file: `mayra-av/src/main/java/ai/mayra/app/aviator/ui/AviatorMonitorScreen.kt`. Documentation files: `START_HERE.md`, `docs/MAYRA_ROADMAP.md`, `docs/backups/MAYRA_LATEST_SNAPSHOT.md`, `docs/MAYRA_CHANGELOG.md`, `docs/AVIATOR_IMPLEMENTATION_LOG.md`.
 - Next single task: inspect the new exact-head Aviator CI logs and artifact list. If green, resume the documented WebView background/foreground lifecycle review; do not start another code change while that CI is running.
 - Risks remain: repository is Public; dedicated Mayra AV workflow does not currently publish artifacts; historical artifacts/privacy cleanup are owner-side; WebView redirect chain, owner-device session clearing, lifecycle, offline behavior and accessibility remain unverified. PR #17 stays Draft/unmerged and protected refs remain untouched.
+
+
+
+## Current exact-head checkpoint — 2026-12-23
+
+- Starting head `eb33daf79b6c1d03349a471fabf90f26b032775d` had failed exact-head Aviator push/PR runs `51159998388` / `51160011806`: WebStorage origin key type mismatch at `AviatorMonitorScreen.kt:241`.
+- Fixed the boundary with `filterIsInstance<String>().toSet()` (source commit `8d555eba90b94e64d55785e6136b0fcbac0c1b21`) and added existing `StarkBetSiteDataPolicyTest` to dedicated CI selection (workflow commit `916908b3e16c6e56955e4fc1adb04c9e2b8d2b0a`). Exact-head validation is pending; no test/build/audit pass is claimed.
+- Main and backup remain identical at `ce3b25630601c40575a76137d6285110d2512c74`; PR #17 remains open/Draft/unmerged. Repository is Public; dedicated CI does not upload APKs.
+- Next: inspect fresh exact-head Aviator runs and artifacts; do not start lifecycle work before this gate passes.
