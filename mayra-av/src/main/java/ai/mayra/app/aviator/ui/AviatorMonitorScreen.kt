@@ -53,6 +53,7 @@ import ai.mayra.app.aviator.data.RoundRecordPolicy
 import ai.mayra.app.aviator.data.RoundDiagnosticsAnalyzer
 import ai.mayra.app.aviator.data.SeedCommitmentVerifier
 import ai.mayra.app.aviator.data.StarkBetUrlPolicy
+import ai.mayra.app.aviator.data.StarkBetSiteDataPolicy
 import ai.mayra.app.aviator.data.RoundRecord
 import java.text.SimpleDateFormat
 import java.util.Date
