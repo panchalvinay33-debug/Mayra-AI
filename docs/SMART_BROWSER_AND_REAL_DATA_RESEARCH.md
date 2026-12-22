@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-20  
 **Scope:** Personal-use Mayra AI Aviator Smart Monitor  
-**Status:** Owner URL confirmed; redirect verification and browser-hardening implementation pending
+**Status:** Owner URL confirmed; navigation/error foundation and confirmed site-data clearing implemented; redirect verification and lifecycle/device validation pending
 
 ## Executive summary
 
@@ -90,3 +90,8 @@ The owner supplied `https://starkbetwebsite.com/` and confirmed that it opens th
 ## Current conclusion
 
 Smart browsing and reliable collection of completed-round data are technically plausible in stages, but automatic capture is not yet proven. The first implementation task is not to scrape data: it is to verify the correct domain and harden the browser. Then investigate permissioned data access. No next-round prediction is promised or implied.
+
+
+## 2026-12-23 implementation update
+
+A confirmed clear-site-data action is now implemented in the Mayra AV Browser tab. It clears app-WebView cookies/cache/history/form data and deletes WebStorage only for origins accepted by the unchanged HTTPS allowlist. Android CookieManager cleanup is app-WebView-wide, so the dialog discloses the sign-out impact. Exact-head CI and owner-device verification remain pending. No redirect host was added and no automatic data capture was introduced.
