@@ -146,7 +146,7 @@ Next task: owner-side repository privacy change and historical Mayra AV artifact
 
 ## Current exact-head checkpoint — 2026-12-22
 
-- Active branch HEAD: `d47482b10631aa34a1ffe7de16a5e548aa1c3fc2`; PR #17 remains open, Draft and unmerged.
+- Round-history test-fix commit: `d47482b10631aa34a1ffe7de16a5e548aa1c3fc2`; later commits in this checkpoint only synchronize required project records. Treat the live PR #17 head as the exact current branch SHA; PR remains open, Draft and unmerged.
 - Parent exact-head Aviator CI failed at two missing test-fixture arguments in `RoundHistoryStoreTest.kt`; both now pass the `records_v1` key in commit `d47482b10631aa34a1ffe7de16a5e548aa1c3fc2`.
 - New exact-head Aviator CI has not yet appeared in the run listing; do not claim compile/tests/lint/APK audit passed until it does.
 - Android CI #2728 passed but only built legacy `:app` APK variants; these are not Mayra AV.
