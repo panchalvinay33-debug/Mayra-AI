@@ -365,3 +365,19 @@ Next task: owner-side repository privacy change and historical Mayra AV artifact
 - Changed code file: `mayra-av/src/main/java/ai/mayra/app/aviator/ui/AviatorMonitorScreen.kt`. Documentation files: `START_HERE.md`, `docs/MAYRA_ROADMAP.md`, `docs/backups/MAYRA_LATEST_SNAPSHOT.md`, `docs/MAYRA_CHANGELOG.md`, `docs/AVIATOR_IMPLEMENTATION_LOG.md`.
 - Next single task: inspect the new exact-head Aviator CI logs and artifact list. If green, resume the documented WebView background/foreground lifecycle review; do not start another code change while that CI is running.
 - Risks remain: repository is Public; dedicated Mayra AV workflow does not currently publish artifacts; historical artifacts/privacy cleanup are owner-side; WebView redirect chain, owner-device session clearing, lifecycle, offline behavior and accessibility remain unverified. PR #17 stays Draft/unmerged and protected refs remain untouched.
+
+
+## 2026-12-23 — WebStorage origin-key compile and CI coverage correction
+
+- Starting exact PR #17 head: `eb33daf79b6c1d03349a471fabf90f26b032775d`; PR #17 open, Draft, unmerged, base `ce3b25630601c40575a76137d6285110d2512c74`.
+- Exact-head Aviator push run `51159998388` / job `158003900637` and PR run `51160011806` / job `158003772061` both failed at `:mayra-av:compileDebugKotlin`, source line 241: Android WebStorage `origins.keys` was inferred as `MutableSet<Any?>`, but `StarkBetSiteDataPolicy.allowedOrigins` requires `Set<String>`. Identity/permission audit skipped. Both runs were completed before changes.
+- Acceptance: filter platform origin keys to String before the existing allowlist policy; keep HTTPS host allowlist unchanged; ensure the existing SiteDataPolicy regression suite executes in dedicated CI.
+- Source correction: `origins.keys.filterIsInstance<String>().toSet()` before `StarkBetSiteDataPolicy.allowedOrigins(...)`. Commit `8d555eba90b94e64d55785e6136b0fcbac0c1b21`.
+- CI correction: added `StarkBetSiteDataPolicyTest` to the dedicated workflow explicit test selection. Commit `916908b3e16c6e56955e4fc1adb04c9e2b8d2b0a`.
+- Existing policy tests already cover approved HTTPS root/subdomains and reject HTTP, lookalike and unrelated origins; no new test source was needed. This checkpoint ensures that suite is selected in CI.
+- Diff scope: one Kotlin expression in `AviatorMonitorScreen.kt`; one test selector in `aviator-monitor-ci.yml`; five required project records synchronized. No provider, navigation, cookie, host allowlist, manifest, permission, legacy module/workflow, protected branch, repository setting or PR state change.
+- Full diff review: the Kotlin change filters only non-String platform keys; `allowedOrigins` still delegates each String to unchanged `StarkBetUrlPolicy.isAllowed`. CI change only adds the existing test class. No local Gradle command was run; this connector session has no local Android/Gradle runtime.
+- Protected refs: `main` vs backup comparison is identical, zero ahead/behind; both resolve to `ce3b25630601c40575a76137d6285110d2512c74`. Active branch is 152 commits ahead and zero behind main. No protected ref was written.
+- Repository visibility remains Public. Dedicated Aviator CI uploads no APK while source is public; historical artifact/privacy cleanup remains owner-side. No APK or physical-device verification is claimed.
+- New exact-head CI is required. Pending: compile, seven selected focused test classes (including SiteDataPolicy), lint, APK assembly, package/launcher/permission audit, artifact provenance/availability. Failed parent runs produced no Mayra AV artifact.
+- Next single task: inspect new exact-head Aviator push/PR runs and logs/artifact lists. Do not begin WebView lifecycle coding until this gate is green.
