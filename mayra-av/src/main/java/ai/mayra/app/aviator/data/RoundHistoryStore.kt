@@ -19,9 +19,17 @@ class RoundHistoryStore private constructor(
             val decoded = buildList {
                 for (index in 0 until json.length()) {
                     val item = json.optJSONObject(index) ?: continue
-                    val multiplier = item.optDouble("multiplier", Double.NaN)
-                    val timestamp = item.optLong("recordedAtMillis", 0L)
-                    add(RoundRecord(multiplier, timestamp))
+                    val multiplierValue = item.opt("multiplier") as? Number ?: continue
+                    val timestampValue = item.opt("recordedAtMillis") as? Number ?: continue
+                    val timestampAsDouble = timestampValue.toDouble()
+                    if (!timestampAsDouble.isFinite() ||
+                        timestampAsDouble <= 0.0 ||
+                        timestampAsDouble >= Long.MAX_VALUE.toDouble() ||
+                        timestampAsDouble % 1.0 != 0.0
+                    ) {
+                        continue
+                    }
+                    add(RoundRecord(multiplierValue.toDouble(), timestampValue.toLong()))
                 }
             }
             RoundRecordPolicy.normalize(decoded)
