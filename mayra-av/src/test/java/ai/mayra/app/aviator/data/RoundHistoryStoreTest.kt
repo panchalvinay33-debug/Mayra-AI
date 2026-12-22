@@ -39,6 +39,27 @@ class RoundHistoryStoreTest {
     }
 
     @Test
+    fun loadRejectsStringEncodedAndFractionalPersistedFields() {
+        val preferences = FakeRoundHistoryPreferences().apply {
+            putString(
+                "records_v1",
+                """[
+                    {"multiplier":"2.5","recordedAtMillis":20},
+                    {"multiplier":2.5,"recordedAtMillis":"30"},
+                    {"multiplier":3.5,"recordedAtMillis":40},
+                    {"multiplier":4.5,"recordedAtMillis":50.5},
+                    {"multiplier":5.5,"recordedAtMillis":9223372036854775807}
+                ]"""
+            )
+        }
+
+        val restored = RoundHistoryStore(preferences).load()
+
+        assertEquals(listOf(3.5), restored.map { it.multiplier })
+        assertEquals(listOf(40L), restored.map { it.recordedAtMillis })
+    }
+
+    @Test
     fun malformedJsonReturnsEmptyHistoryWithoutThrowing() {
         val preferences = FakeRoundHistoryPreferences().apply {
             putString("records_v1", "{not-json")
