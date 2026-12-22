@@ -21,10 +21,11 @@ data class MultiplierStats(
 
 object MultiplierAnalyzer {
     fun analyze(records: List<RoundRecord>): MultiplierStats {
-        if (records.isEmpty()) {
+        val validRecords = records.filter(RoundRecordPolicy::isValid)
+        if (validRecords.isEmpty()) {
             return MultiplierStats(0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0, 0, 0, 0)
         }
-        val values = records.map { it.multiplier }.sorted()
+        val values = validRecords.map { it.multiplier }.sorted()
         val count = values.size
         val median = if (count % 2 == 0) {
             (values[count / 2 - 1] + values[count / 2]) / 2.0
