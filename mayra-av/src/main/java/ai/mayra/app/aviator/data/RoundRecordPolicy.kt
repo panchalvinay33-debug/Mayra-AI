@@ -23,14 +23,16 @@ object RoundRecordPolicy {
         }
     }
 
+    /** True only for a completed-round record inside the app's accepted data bounds. */
+    fun isValid(record: RoundRecord): Boolean =
+        record.multiplier.isFinite() &&
+            record.multiplier in MIN_MULTIPLIER..MAX_MULTIPLIER &&
+            record.recordedAtMillis > 0L
+
     /** Returns valid records newest-first, with a hard storage limit. */
     fun normalize(records: List<RoundRecord>): List<RoundRecord> =
         records.asSequence()
-            .filter { record ->
-                record.multiplier.isFinite() &&
-                    record.multiplier in MIN_MULTIPLIER..MAX_MULTIPLIER &&
-                    record.recordedAtMillis > 0L
-            }
+            .filter(::isValid)
             .sortedByDescending { it.recordedAtMillis }
             .take(MAX_RECORDS)
             .toList()
