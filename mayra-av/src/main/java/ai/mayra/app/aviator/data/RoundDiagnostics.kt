@@ -20,7 +20,7 @@ data class RoundDiagnostics(
 
 object RoundDiagnosticsAnalyzer {
     fun analyze(newestFirst: List<RoundRecord>): RoundDiagnostics {
-        val chronological = newestFirst.asReversed()
+        val chronological = newestFirst.filter(RoundRecordPolicy::isValid).asReversed()
         if (chronological.isEmpty()) {
             return RoundDiagnostics(0, null, null, null, 0, 0, null, null, 0)
         }
