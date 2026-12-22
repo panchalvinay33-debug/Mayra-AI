@@ -115,3 +115,10 @@ Next task: owner-side repository privacy change and historical Mayra AV artifact
 - Isolation at task start: PR base/main and backup ref remained `ce3b25630601c40575a76137d6285110d2512c74`; compare showed active branch 124 commits ahead and zero behind both protected refs. No protected ref was written. PR #17 remains Draft/unmerged.
 - Risks and pending items: repository visibility is Public; current dedicated Aviator runs have no downloadable artifact; historical artifacts/privacy cleanup remain owner-side. No physical-device testing is claimed. Automatic history capture remains out of scope until a documented/permissioned source is available.
 - Next single task after exact-head CI: inspect remaining single-tab WebView lifecycle and privacy/session controls against the product plan; do not change host allowlist without independently verified redirect evidence.
+
+
+## Confirmed WebView site-data control — 2026-12-23
+
+- Implemented a deliberate confirmation before clearing the WebView session and site data. Confirmed cleanup removes app-WebView cookies, cache, history and form data, and deletes WebStorage only for origins accepted by the existing exact HTTPS StarkBet host policy.
+- The confirmation explains sign-out consequences. CookieManager cleanup is app-WebView-wide because Android does not expose per-origin cookie removal; Mayra AV currently has a single WebView. No credentials or cookie values are read or logged.
+- Automated validation on the new exact source SHA remains pending; device behavior is not verified until installed and tested on the owner's device.
