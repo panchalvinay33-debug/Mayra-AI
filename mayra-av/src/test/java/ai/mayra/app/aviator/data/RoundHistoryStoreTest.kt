@@ -26,6 +26,7 @@ class RoundHistoryStoreTest {
     fun loadSkipsMalformedAndInvalidEntriesWithoutDroppingValidHistory() {
         val preferences = FakeRoundHistoryPreferences().apply {
             putString(
+                "records_v1",
                 """[{"multiplier":2.5,"recordedAtMillis":20},{"multiplier":"bad","recordedAtMillis":30},null,{"multiplier":0.5,"recordedAtMillis":40},{"multiplier":3.5,"recordedAtMillis":10}]"""
             )
         }
@@ -38,7 +39,9 @@ class RoundHistoryStoreTest {
 
     @Test
     fun malformedJsonReturnsEmptyHistoryWithoutThrowing() {
-        val preferences = FakeRoundHistoryPreferences().apply { putString("{not-json") }
+        val preferences = FakeRoundHistoryPreferences().apply {
+            putString("records_v1", "{not-json")
+        }
 
         assertTrue(RoundHistoryStore(preferences).load().isEmpty())
     }
