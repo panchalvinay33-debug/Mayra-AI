@@ -238,7 +238,7 @@ private fun BrowserPanel(
                         webView?.clearHistory()
                         webView?.clearFormData()
                         WebStorage.getInstance().getOrigins { origins ->
-                            StarkBetSiteDataPolicy.allowedOrigins(origins.keys)
+                            StarkBetSiteDataPolicy.allowedOrigins(origins.keys.filterIsInstance<String>().toSet())
                                 .forEach { origin -> WebStorage.getInstance().deleteOrigin(origin) }
                         }
                         CookieManager.getInstance().removeAllCookies {
