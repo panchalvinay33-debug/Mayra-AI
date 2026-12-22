@@ -2,6 +2,8 @@ package ai.mayra.app.aviator.ui
 
 import android.annotation.SuppressLint
 import android.webkit.WebChromeClient
+import android.webkit.CookieManager
+import android.webkit.WebStorage
 import android.webkit.WebSettings
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -21,6 +23,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -31,6 +34,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -158,6 +162,7 @@ private fun BrowserPanel(
     var canGoBack by remember { mutableStateOf(false) }
     var canGoForward by remember { mutableStateOf(false) }
     var pageTitle by remember { mutableStateOf("StarkBet") }
+    var showClearSiteDataDialog by remember { mutableStateOf(false) }
 
     fun refreshNavigationState(view: WebView?) {
         canGoBack = view?.canGoBack() == true
@@ -210,6 +215,43 @@ private fun BrowserPanel(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.secondary
         )
+        OutlinedButton(onClick = { showClearSiteDataDialog = true }, modifier = Modifier.fillMaxWidth()) {
+            Text("Clear website session and site data")
+        }
+        if (showClearSiteDataDialog) {
+            AlertDialog(
+                onDismissRequest = { showClearSiteDataDialog = false },
+                title = { Text("Clear website session?") },
+                text = {
+                    Text(
+                        "This removes cookies stored by Mayra AV WebViews, clears the browser cache, " +
+                            "and removes local web storage for the approved StarkBet host and subdomains. " +
+                            "You may need to sign in again."
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        showClearSiteDataDialog = false
+                        webView?.stopLoading()
+                        webView?.clearCache(true)
+                        webView?.clearHistory()
+                        webView?.clearFormData()
+                        WebStorage.getInstance().getOrigins { origins ->
+                            StarkBetSiteDataPolicy.allowedOrigins(origins.keys)
+                                .forEach { origin -> WebStorage.getInstance().deleteOrigin(origin) }
+                        }
+                        CookieManager.getInstance().removeAllCookies {
+                            CookieManager.getInstance().flush()
+                            webView?.loadUrl(START_URL)
+                            onMessage("Website session data cleared. Sign in again if required.")
+                        }
+                    }) { Text("Clear site data") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showClearSiteDataDialog = false }) { Text("Cancel") }
+                }
+            )
+        }
         AndroidView(
             modifier = Modifier.fillMaxWidth().weight(1f),
             factory = { viewContext ->
