@@ -1,14 +1,19 @@
 package ai.mayra.app.aviator.data
 
 import android.content.Context
+import android.content.SharedPreferences
 import org.json.JSONArray
 import org.json.JSONObject
 
-class RoundHistoryStore(context: Context) {
-    private val preferences = context.getSharedPreferences("aviator_round_history", Context.MODE_PRIVATE)
+class RoundHistoryStore private constructor(
+    private val preferences: RoundHistoryPreferences
+) {
+    constructor(context: Context) : this(AndroidRoundHistoryPreferences(context))
+
+    internal constructor(preferences: RoundHistoryPreferences, testSeam: Unit = Unit) : this(preferences)
 
     fun load(): List<RoundRecord> {
-        val raw = preferences.getString(KEY_RECORDS, null) ?: return emptyList()
+        val raw = preferences.getString(KEY_RECORDS) ?: return emptyList()
         return runCatching {
             val json = JSONArray(raw)
             val decoded = buildList {
@@ -32,11 +37,26 @@ class RoundHistoryStore(context: Context) {
                     .put("recordedAtMillis", record.recordedAtMillis)
             )
         }
-        preferences.edit().putString(KEY_RECORDS, json.toString()).apply()
+        preferences.putString(KEY_RECORDS, json.toString())
     }
 
     companion object {
         const val MAX_RECORDS = RoundRecordPolicy.MAX_RECORDS
         private const val KEY_RECORDS = "records_v1"
+    }
+}
+
+internal interface RoundHistoryPreferences {
+    fun getString(key: String): String?
+    fun putString(key: String, value: String)
+}
+
+private class AndroidRoundHistoryPreferences(context: Context) : RoundHistoryPreferences {
+    private val preferences = context.getSharedPreferences("aviator_round_history", Context.MODE_PRIVATE)
+
+    override fun getString(key: String): String? = preferences.getString(key, null)
+
+    override fun putString(key: String, value: String) {
+        preferences.edit().putString(key, value).apply()
     }
 }
