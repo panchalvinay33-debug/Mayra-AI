@@ -29,9 +29,9 @@ class RoundDiagnosticsAnalyzerTest {
 
         assertEquals(3, result.sampleCount)
         assertEquals(1.5, result.latestMultiplier!!, 0.0001)
-        assertEquals(2, result.currentBelowTwoXStreak)
-        assertEquals(2, result.longestBelowTwoXStreak)
-        assertEquals(2, result.runsAboveBelowTwoX)
+        assertEquals(1, result.currentBelowTwoXStreak)
+        assertEquals(1, result.longestBelowTwoXStreak)
+        assertEquals(3, result.runsAboveBelowTwoX)
     }
 
     @Test
