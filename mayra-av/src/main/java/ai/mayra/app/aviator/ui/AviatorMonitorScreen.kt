@@ -13,6 +13,8 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceResponse
 import android.net.http.SslError
 import androidx.activity.compose.BackHandler
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -336,10 +338,29 @@ private fun BrowserPanel(
         )
     }
 
-    DisposableEffect(webView) {
+    DisposableEffect(webView, context) {
+        val lifecycle = (context as? LifecycleOwner)?.lifecycle
+        val observer = LifecycleEventObserver { _, event ->
+            when (BrowserLifecyclePolicy.actionFor(event)) {
+                BrowserLifecycleAction.PAUSE -> webView?.apply {
+                    onPause()
+                    pauseTimers()
+                }
+                BrowserLifecycleAction.RESUME -> webView?.apply {
+                    onResume()
+                    resumeTimers()
+                }
+                BrowserLifecycleAction.NONE -> Unit
+            }
+        }
+        lifecycle?.addObserver(observer)
+
         onDispose {
+            lifecycle?.removeObserver(observer)
             webView?.apply {
                 stopLoading()
+                onPause()
+                pauseTimers()
                 webChromeClient = null
                 webViewClient = WebViewClient()
                 loadUrl("about:blank")
