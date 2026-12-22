@@ -18,6 +18,26 @@ class BrowserLifecyclePolicyTest {
     }
 
     @Test
+    fun backgroundAndForegroundTransitionsRemainOrdered() {
+        val actions = listOf(
+            Lifecycle.Event.ON_PAUSE,
+            Lifecycle.Event.ON_STOP,
+            Lifecycle.Event.ON_START,
+            Lifecycle.Event.ON_RESUME
+        ).map(BrowserLifecyclePolicy::actionFor)
+
+        assertEquals(
+            listOf(
+                BrowserLifecycleAction.PAUSE,
+                BrowserLifecycleAction.PAUSE,
+                BrowserLifecycleAction.RESUME,
+                BrowserLifecycleAction.RESUME
+            ),
+            actions
+        )
+    }
+
+    @Test
     fun ignoresUnrelatedLifecycleEvents() {
         assertEquals(BrowserLifecycleAction.NONE, BrowserLifecyclePolicy.actionFor(Lifecycle.Event.ON_CREATE))
         assertEquals(BrowserLifecycleAction.NONE, BrowserLifecyclePolicy.actionFor(Lifecycle.Event.ON_DESTROY))
