@@ -20,6 +20,7 @@ class RoundHistoryStoreTest {
 
         assertEquals(listOf(1.25, 8.0, 2.35), restored.map { it.multiplier })
         assertEquals(listOf(300L, 200L, 100L), restored.map { it.recordedAtMillis })
+        assertEquals(setOf("records_v1"), preferences.keys())
     }
 
     @Test
@@ -59,15 +60,18 @@ class RoundHistoryStoreTest {
         assertEquals(RoundHistoryStore.MAX_RECORDS, restored.size)
         assertEquals((RoundHistoryStore.MAX_RECORDS + 2).toLong(), restored.first().recordedAtMillis)
         assertEquals(3L, restored.last().recordedAtMillis)
+        assertEquals(setOf("records_v1"), preferences.keys())
     }
 
     private class FakeRoundHistoryPreferences : RoundHistoryPreferences {
-        private var stored: String? = null
+        private val stored = mutableMapOf<String, String>()
 
-        override fun getString(key: String): String? = stored
+        override fun getString(key: String): String? = stored[key]
 
         override fun putString(key: String, value: String) {
-            stored = value
+            stored[key] = value
         }
+
+        fun keys(): Set<String> = stored.keys.toSet()
     }
 }
