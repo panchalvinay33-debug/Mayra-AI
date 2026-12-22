@@ -159,6 +159,7 @@ private fun BrowserPanel(
     onMessage: (String) -> Unit,
     message: String
 ) {
+    val context = LocalContext.current
     var webView by remember { mutableStateOf<WebView?>(null) }
     var progress by remember { mutableStateOf(0) }
     var isLoading by remember { mutableStateOf(false) }
