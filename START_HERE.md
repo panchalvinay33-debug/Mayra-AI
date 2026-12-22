@@ -142,3 +142,13 @@ Next task: owner-side repository privacy change and historical Mayra AV artifact
 - Added `RoundHistoryStoreTest` coverage for save/recreate/load ordering, mixed valid and invalid JSON entries, malformed JSON fail-safe behavior, validation, newest-first retention and the maximum record count. Registered the sixth focused test class in the dedicated Aviator workflow.
 - Acceptance remains pending until the exact-head Aviator workflow completes compile, all six focused tests, lint, APK assembly and manifest identity/permission audit. This is source-level JVM coverage, not proof of physical-device process-death/disk durability; owner-device restart testing remains required.
 - Scope: only the active Mayra AV module, its dedicated CI test selection and the Mayra AV documentation were changed. No legacy app/workflow, protected branch, backup branch, PR state or repository settings were changed.
+
+
+## Current exact-head checkpoint — 2026-12-22
+
+- Active branch HEAD: `d47482b10631aa34a1ffe7de16a5e548aa1c3fc2`; PR #17 remains open, Draft and unmerged.
+- Parent exact-head Aviator CI failed at two missing test-fixture arguments in `RoundHistoryStoreTest.kt`; both now pass the `records_v1` key in commit `d47482b10631aa34a1ffe7de16a5e548aa1c3fc2`.
+- New exact-head Aviator CI has not yet appeared in the run listing; do not claim compile/tests/lint/APK audit passed until it does.
+- Android CI #2728 passed but only built legacy `:app` APK variants; these are not Mayra AV.
+- Dedicated Aviator CI intentionally has no artifact upload while repository visibility is Public. Owner-only APK retrieval and device testing remain pending.
+- Next: verify exact-head Aviator CI, then arrange safe owner-only APK retrieval before device acceptance.
