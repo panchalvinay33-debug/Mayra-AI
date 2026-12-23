@@ -374,3 +374,9 @@ Next task: owner-side repository privacy change and historical Mayra AV artifact
 - Changed code/test files: `mayra-av/src/main/java/ai/mayra/app/aviator/ui/AviatorMonitorScreen.kt`, `mayra-av/src/test/java/ai/mayra/app/aviator/ui/BrowserLifecyclePolicyTest.kt`. Required documentation files synchronized in this checkpoint: `START_HERE.md`, `docs/MAYRA_ROADMAP.md`, `docs/backups/MAYRA_LATEST_SNAPSHOT.md`, `docs/MAYRA_CHANGELOG.md`, `docs/AVIATOR_IMPLEMENTATION_LOG.md`.
 - Risks: lifecycle observer still requires owner-device validation; `pauseTimers()` affects all WebViews in the process (Mayra AV currently owns one). Repository source remains Public. Exact redirect chain remains unverified, so the StarkBet HTTPS allowlist is unchanged. No betting automation, future-round prediction, credential/session-token capture or private endpoint access was introduced.
 - Next single task: inspect the fresh exact-head Aviator push/PR runs for the compile correction, regression test, lint, APK assembly and manifest audit. If green, resolve owner-only APK retrieval/privacy before planning device acceptance; do not use any legacy APK.
+
+## 2026-12-23 — WebView lifecycle reliability
+- Bind browser pause/resume observation to Compose's explicit LifecycleOwner rather than a Context cast.
+- Make paired Android pause/stop and start/resume events idempotent to avoid duplicate WebView lifecycle calls.
+- Add regression tests for duplicate events and declare the lifecycle Compose dependency explicitly.
+- Exact-head CI for this change is pending; no APK artifact or device validation is claimed.
