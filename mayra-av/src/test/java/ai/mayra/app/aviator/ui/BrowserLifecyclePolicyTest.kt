@@ -37,6 +37,44 @@ class BrowserLifecyclePolicyTest {
         )
     }
 
+
+    @Test
+    fun repeatedPauseAndResumeEventsDoNotRepeatWebViewCalls() {
+        val firstPause = BrowserLifecyclePolicy.transition(
+            isPaused = false,
+            event = Lifecycle.Event.ON_PAUSE
+        )
+        val duplicateStop = BrowserLifecyclePolicy.transition(
+            isPaused = firstPause.isPaused,
+            event = Lifecycle.Event.ON_STOP
+        )
+        val firstStart = BrowserLifecyclePolicy.transition(
+            isPaused = duplicateStop.isPaused,
+            event = Lifecycle.Event.ON_START
+        )
+        val duplicateResume = BrowserLifecyclePolicy.transition(
+            isPaused = firstStart.isPaused,
+            event = Lifecycle.Event.ON_RESUME
+        )
+
+        assertEquals(BrowserLifecycleTransition(true, BrowserLifecycleAction.PAUSE), firstPause)
+        assertEquals(BrowserLifecycleTransition(true, BrowserLifecycleAction.NONE), duplicateStop)
+        assertEquals(BrowserLifecycleTransition(false, BrowserLifecycleAction.RESUME), firstStart)
+        assertEquals(BrowserLifecycleTransition(false, BrowserLifecycleAction.NONE), duplicateResume)
+    }
+
+    @Test
+    fun unrelatedEventsPreserveCurrentPauseState() {
+        assertEquals(
+            BrowserLifecycleTransition(true, BrowserLifecycleAction.NONE),
+            BrowserLifecyclePolicy.transition(true, Lifecycle.Event.ON_CREATE)
+        )
+        assertEquals(
+            BrowserLifecycleTransition(false, BrowserLifecycleAction.NONE),
+            BrowserLifecyclePolicy.transition(false, Lifecycle.Event.ON_DESTROY)
+        )
+    }
+
     @Test
     fun ignoresUnrelatedLifecycleEvents() {
         assertEquals(BrowserLifecycleAction.NONE, BrowserLifecyclePolicy.actionFor(Lifecycle.Event.ON_CREATE))
