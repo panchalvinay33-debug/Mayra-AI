@@ -64,6 +64,39 @@ class BrowserLifecyclePolicyTest {
     }
 
     @Test
+    fun repeatedBackgroundCyclesEachPauseAndResumeOnce() {
+        var isPaused = true
+        val events = listOf(
+            Lifecycle.Event.ON_START,
+            Lifecycle.Event.ON_RESUME,
+            Lifecycle.Event.ON_PAUSE,
+            Lifecycle.Event.ON_STOP,
+            Lifecycle.Event.ON_START,
+            Lifecycle.Event.ON_RESUME,
+            Lifecycle.Event.ON_PAUSE
+        )
+        val actions = events.map { event ->
+            BrowserLifecyclePolicy.transition(isPaused, event).also {
+                isPaused = it.isPaused
+            }.action
+        }
+
+        assertEquals(
+            listOf(
+                BrowserLifecycleAction.RESUME,
+                BrowserLifecycleAction.NONE,
+                BrowserLifecycleAction.PAUSE,
+                BrowserLifecycleAction.NONE,
+                BrowserLifecycleAction.RESUME,
+                BrowserLifecycleAction.NONE,
+                BrowserLifecycleAction.PAUSE
+            ),
+            actions
+        )
+        assertEquals(true, isPaused)
+    }
+
+    @Test
     fun unrelatedEventsPreserveCurrentPauseState() {
         assertEquals(
             BrowserLifecycleTransition(true, BrowserLifecycleAction.NONE),
