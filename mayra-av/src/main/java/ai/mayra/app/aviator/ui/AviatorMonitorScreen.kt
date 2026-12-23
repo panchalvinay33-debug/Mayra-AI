@@ -358,10 +358,10 @@ private fun BrowserPanel(
                 BrowserLifecycleAction.NONE -> Unit
             }
         }
-        lifecycle?.addObserver(observer)
+        lifecycle.addObserver(observer)
 
         onDispose {
-            lifecycle?.removeObserver(observer)
+            lifecycle.removeObserver(observer)
             webView?.apply {
                 stopLoading()
                 onPause()
