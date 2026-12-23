@@ -66,7 +66,6 @@ private const val START_URL = "https://starkbetwebsite.com/"
 @Composable
 fun AviatorMonitorScreen() {
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
     val store = remember(context) { RoundHistoryStore(context) }
     val records = remember { mutableStateListOf<RoundRecord>().apply { addAll(store.load()) } }
     var selectedTab by remember { mutableStateOf(0) }
@@ -161,6 +160,7 @@ private fun BrowserPanel(
     message: String
 ) {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     var webView by remember { mutableStateOf<WebView?>(null) }
     var progress by remember { mutableStateOf(0) }
     var isLoading by remember { mutableStateOf(false) }
