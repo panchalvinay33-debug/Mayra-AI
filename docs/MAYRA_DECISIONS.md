@@ -283,3 +283,51 @@ Sherpa-ONNX is the preferred first Android neural inference runtime because it s
 Indic Parler-TTS and IndicF5 remain quality/research candidates, not immediate Mayra dependencies, because their current mobile cost/workflow is materially heavier.
 
 No neural pack is promoted until exact model hash/version/license, Hindi/Hinglish quality, latency, RAM, storage, battery, thermal, dismissal and lock-screen privacy all pass on the Motorola. J2 does not gain Internet merely to fetch a model; the first model experiment must stay isolated and explicit.
+
+
+---
+
+## ADR-030 — Isolate Aviator Smart Monitor as a separate experimental package
+
+**Status:** Accepted for draft implementation; release/promotion pending
+
+The Aviator Smart Monitor is staged on `rebuild/aviator-smart-monitor` as a separate application ID `ai.mayra.aviator`, while retaining the Mayra AI display label. The pre-rebuild repository state is preserved on `backup/pre-aviator-rebuild-2026-12-20`; the default branch is not replaced by this draft.
+
+The first scope is an HTTPS StarkBet browser, locally recorded round history, descriptive rolling-window and sequence diagnostics, and a SHA-256 check of a revealed server seed against a pre-round commitment. It must not claim that past outcomes or a one-way commitment reveal the next crash point. It must not place bets, capture credentials, bypass access controls or scrape private endpoints. Automatic capture may be considered only through a documented/permissioned provider interface or approved visible-data method. Promotion requires green CI/governance, physical-device validation, privacy review and explicit owner approval.
+
+
+---
+
+## ADR-031 — Aviator Monitor is personal-use only; no publication or distribution
+
+**Status:** Accepted by owner on 2026-12-20
+
+Mayra AI Aviator Smart Monitor exists solely for the owner's personal use. App-store publication, public downloads, APK/AAB distribution, external testers, marketing, monetization, multi-user features and external sharing are out of scope. Build artifacts are for the owner's own install and verification only. Any change to this scope requires explicit owner approval.
+
+Execution is task-gated: define acceptance criteria, inspect, plan, implement one coherent change, test, review, update the implementation log/roadmap/snapshot/START_HERE and record exact evidence before moving to the next task.
+
+The repository was observed as public on the decision date. App non-publication does not make source private; the owner must change repository visibility to Private in GitHub settings if source confidentiality is required. No visibility change is implied by this ADR.
+
+
+---
+
+## ADR-AVIATOR-001 — Separate Mayra AV identity and strict project isolation
+
+**Status:** Accepted by owner — 2026-12-20
+
+The personal Aviator monitor is named **Mayra AV**. Its Android application ID remains `ai.mayra.aviator`; only the user-visible app label and in-app heading change. Active work is restricted to `rebuild/aviator-smart-monitor` and Draft PR #17. The legacy Mayra AI/Jarvis project, its `main` branch, workflows and app are out of scope and must not be modified.
+
+**Reason:** Owner explicitly wants Mayra AV Aviator developed independently without changes to the older Mayra AI project.
+
+**Validation:** Manifest and Aviator screen label updated. Build/device verification pending.
+
+
+---
+
+## ADR-032 — Separate Gradle application module for Mayra AV
+
+**Status:** Implemented in Draft branch; automated validation pending (2026-12-21)
+
+Mayra AV now owns a dedicated `:mayra-av` Android application module with application ID `ai.mayra.aviator`, its own manifest, theme/resources, source files and focused unit tests. The existing `:app` module's Gradle build file and main manifest are restored byte-for-byte from the protected `main` baseline; its source and all legacy workflows remain unchanged. Kotlin package `ai.mayra.app.*` is retained to avoid unnecessary package refactoring, while the new module manifest uses fully qualified component names. Only the dedicated Aviator workflow targets `:mayra-av`. This architecture is not accepted as complete until exact-head CI proves both legacy and Aviator package/launcher/permission isolation.
+
+- Implementation source commit: `28e31b82cf04b70eb1d4e5e7e3a0a77dfe21ebd2` (module migration and legacy theme/resource preservation). This documentation synchronization follows that source checkpoint; exact-head CI is required on the resulting branch head.
