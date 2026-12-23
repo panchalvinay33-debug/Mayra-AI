@@ -13,8 +13,8 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceResponse
 import android.net.http.SslError
 import androidx.activity.compose.BackHandler
-import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -66,6 +66,7 @@ private const val START_URL = "https://starkbetwebsite.com/"
 @Composable
 fun AviatorMonitorScreen() {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val store = remember(context) { RoundHistoryStore(context) }
     val records = remember { mutableStateListOf<RoundRecord>().apply { addAll(store.load()) } }
     var selectedTab by remember { mutableStateOf(0) }
@@ -339,10 +340,13 @@ private fun BrowserPanel(
         )
     }
 
-    DisposableEffect(webView, context) {
-        val lifecycle = (context as? LifecycleOwner)?.lifecycle
+    DisposableEffect(webView, lifecycleOwner) {
+        val lifecycle = lifecycleOwner.lifecycle
+        var isPaused = true
         val observer = LifecycleEventObserver { _, event ->
-            when (BrowserLifecyclePolicy.actionFor(event)) {
+            val transition = BrowserLifecyclePolicy.transition(isPaused, event)
+            isPaused = transition.isPaused
+            when (transition.action) {
                 BrowserLifecycleAction.PAUSE -> webView?.apply {
                     onPause()
                     pauseTimers()
